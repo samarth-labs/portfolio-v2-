@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Admin Login | Samarth Nagpure</title>
   <meta name="description" content="Sign in to the Samarth.dev portfolio admin dashboard." />
   <link rel="icon"
@@ -32,18 +32,18 @@
   <link rel="stylesheet" href="public/css/styles.css" />
 </head>
 
-<body class="min-h-screen flex flex-col overflow-x-hidden">
+<body class="min-h-[100dvh] flex flex-col overflow-x-hidden">
   <div class="bg-grid"></div>
   <div class="bg-spotlight"></div>
   <div class="bg-noise"></div>
 
   <!-- Header -->
-  <header class="glass-nav border-b" style="border-color:var(--border)">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="font-display font-bold text-xl tracking-tight">
+  <header class="glass-nav border-b sticky top-0 z-40" style="border-color:var(--border)">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="font-display font-bold text-lg sm:text-xl tracking-tight shrink-0">
         Samarth<span style="color:var(--primary)">.dev</span>
       </a>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <div class="theme-pill" role="group" aria-label="Theme">
           <button data-set="light" aria-label="Light theme" title="Light">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -64,20 +64,23 @@
             </svg>
           </button>
         </div>
-        <a href="index.html" class="px-4 py-2 rounded-full text-xs btn-ghost">← Back to Portfolio</a>
+        <a href="index.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs btn-ghost whitespace-nowrap shrink-0">
+          <span class="sm:hidden">← Back</span>
+          <span class="hidden sm:inline">← Back to Portfolio</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 flex items-center justify-center px-5 py-12">
+  <main class="flex-1 flex items-center justify-center px-4 py-6 sm:px-5 sm:py-12">
     <div class="w-full max-w-md reveal in">
-      <div class="card spotlight-card rounded-2xl p-7 sm:p-9">
-        <div class="flex items-center justify-between mb-6">
-          <div>
+      <div class="card spotlight-card rounded-2xl p-5 sm:p-9">
+        <div class="flex items-center justify-between gap-3 mb-5 sm:mb-6">
+          <div class="min-w-0">
             <span class="text-[11px] font-mono uppercase tracking-widest" style="color:var(--primary)">Protected Access</span>
             <h1 class="font-display font-bold text-2xl sm:text-3xl mt-1 tracking-tight">Admin Sign In</h1>
           </div>
-          <div class="w-11 h-11 rounded-xl flex items-center justify-center border"
+          <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl flex items-center justify-center border"
             style="background:var(--surface-2);border-color:var(--border);color:var(--primary)">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
@@ -96,7 +99,9 @@
           <div>
             <label for="username" class="block text-xs font-semibold uppercase tracking-wider mb-1.5"
               style="color:var(--text-light)">Admin Email</label>
-            <input id="username" type="text" required autocomplete="username" placeholder="Enter admin email" class="form-input" />
+            <input id="username" type="email" inputmode="email" required autocomplete="email"
+              autocapitalize="none" autocorrect="off" spellcheck="false"
+              placeholder="Enter admin email" class="form-input" />
           </div>
 
           <div>
@@ -106,14 +111,14 @@
               <input id="password" type="password" required autocomplete="current-password"
                 placeholder="Enter admin password" class="form-input pr-16" />
               <button type="button" id="togglePassBtn"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono"
+                class="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-[38px] px-2.5 flex items-center text-xs font-mono"
                 style="color:var(--text-muted)">show</button>
             </div>
           </div>
 
           <p id="loginError" class="hidden text-xs font-medium" style="color:var(--danger)"></p>
 
-          <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl text-sm btn-primary flex items-center justify-center gap-2">
+          <button type="submit" id="loginBtn" class="w-full min-h-[48px] py-3 rounded-xl text-sm btn-primary flex items-center justify-center gap-2">
             <span>Sign In to Admin CMS</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -121,7 +126,7 @@
           </button>
         </form>
 
-        <div class="mt-6 pt-5 border-t text-xs flex items-center justify-between" style="border-color:var(--border);color:var(--text-muted)">
+        <div class="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t text-[11px] sm:text-xs flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border);color:var(--text-muted)">
           <span id="authModeLabel">Supabase Auth</span>
           <span>Authorized access only</span>
         </div>
