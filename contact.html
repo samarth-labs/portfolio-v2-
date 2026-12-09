@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Samarth Nagpure</title>
+  <meta name="description"
+    content="Contact Samarth Nagpure for software engineering roles, freelance projects, or collaboration." />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Cpath d='M36 34L20 50l16 16M64 34l16 16-16 16M55 28L45 72' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="public/css/styles.css" />
+</head>
+
+<body class="overflow-x-hidden">
+  <!-- Reading Progress -->
+  <div id="progress"></div>
+
+  <!-- Architectural Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-spotlight"></div>
+  <div class="bg-noise"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50 border-b" style="border-color:var(--border)">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="inline-flex items-center font-display font-bold text-xl tracking-tight">
+        <span>Samarth<span style="color:var(--primary)">.dev</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="index.html#articles" class="nav-link">Articles</a>
+        <a href="index.html#snippets" class="nav-link">Snippets</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-cmd-open class="cmd-trigger hidden lg:inline-flex" aria-label="Open command menu">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <span>Quick jump</span>
+          <span class="kbd">⌘K</span>
+        </button>
+
+        <div class="theme-pill" role="group" aria-label="Theme">
+          <button data-set="light" aria-label="Light theme" title="Light">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+          <button data-set="dim" aria-label="Dim theme" title="Dim">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button data-set="dark" aria-label="Dark theme" title="Dark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+            </svg>
+          </button>
+        </div>
+
+        <a href="#contact-form" class="hidden sm:inline-flex px-4 py-2 rounded-full text-xs btn-invert">
+          Send Message
+        </a>
+
+        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border"
+          style="border-color:var(--border);color:var(--text)" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t" style="border-color:var(--border);background:var(--surface)">
+      <div class="flex flex-col p-4 gap-1">
+        <a href="index.html" class="py-2.5 px-4 rounded-xl text-sm font-medium" style="color:var(--text)">Home</a>
+        <a href="projects.html" class="py-2.5 px-4 rounded-xl text-sm font-medium"
+          style="color:var(--text)">Projects</a>
+        <a href="index.html#articles" class="py-2.5 px-4 rounded-xl text-sm font-medium"
+          style="color:var(--text)">Articles</a>
+        <a href="index.html#snippets" class="py-2.5 px-4 rounded-xl text-sm font-medium"
+          style="color:var(--text)">Snippets</a>
+        <a href="index.html#about" class="py-2.5 px-4 rounded-xl text-sm font-medium"
+          style="color:var(--text)">About</a>
+        <a href="contact.html" class="py-2.5 px-4 rounded-xl text-sm font-semibold"
+          style="color:var(--primary);background:var(--surface-2)">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 md:pt-36 max-w-6xl mx-auto px-5 sm:px-6 pb-12">
+
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="mb-12 sm:mb-16 text-center">
+      <div class="reveal in">
+        <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">Get in Touch</span>
+        <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl mt-3 mb-4 tracking-tight leading-[1.08]">
+          Let's start a <span class="text-accent">conversation</span>.
+        </h1>
+        <p class="text-base sm:text-lg max-w-lg mx-auto leading-relaxed" style="color:var(--text-light)">
+          Have a project in mind, an engineering role to discuss, or a question about my work? Reach out directly.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT GRID ============ -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start mb-20">
+
+      <!-- Info column -->
+      <div class="lg:col-span-5 space-y-4">
+
+        <!-- Email card with copy-flash -->
+        <div class="contact-card card hover-card rounded-2xl p-5 sm:p-6 reveal" id="emailCard">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+              style="background:color-mix(in srgb, var(--primary) 12%, var(--surface));color:var(--primary)">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">Email
+                Me</p>
+              <p class="text-sm font-semibold truncate" style="color:var(--text)" id="emailText">
+                samarthnagpure47@gmail.com</p>
+            </div>
+            <button class="copy-chip tag" id="copyEmailBtn" aria-label="Copy email">
+              <svg class="copy-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span class="copy-label">copy</span>
+            </button>
+          </div>
+          <div class="accent-line" style="background:linear-gradient(90deg, var(--primary), var(--secondary))"></div>
+        </div>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" target="_blank" rel="noopener"
+          class="contact-card card hover-card rounded-2xl p-5 sm:p-6 block reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+              style="background:color-mix(in srgb, #0a66c2 14%, var(--surface));color:#3b82f6">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">
+                Connect on LinkedIn</p>
+              <p class="text-sm font-semibold" style="color:var(--text)">Samarth Nagpure</p>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color:var(--text-light)" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+          <div class="accent-line" style="background:#3b82f6"></div>
+        </a>
+
+        <!-- GitHub with live follower counter -->
+        <a href="https://github.com/samarth-labs" target="_blank" rel="noopener" id="ghProfileLink"
+          class="contact-card card hover-card rounded-2xl p-5 sm:p-6 block reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+              style="background:var(--surface-2);color:var(--text)">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">
+                Follow on GitHub</p>
+              <p class="text-sm font-semibold" style="color:var(--text)">@samarth-labs</p>
+            </div>
+            <span class="gh-chip" id="ghFollowers">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 12.75c1.63 0 3.07.39 4.24.9 1.08.48 1.76 1.56 1.76 2.73V18H6v-1.61c0-1.18.68-2.26 1.76-2.73 1.17-.51 2.61-.9 4.24-.9zM4 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm1.13 1.1c-.37-.06-.74-.1-1.13-.1-.99 0-1.93.21-2.78.58A2.01 2.01 0 0 0 0 16.43V18h4.5v-1.61c0-.83.23-1.61.63-2.29zM20 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 3.43c0-.81-.48-1.53-1.22-1.85A6.95 6.95 0 0 0 20 14c-.39 0-.76.04-1.13.1.4.68.63 1.46.63 2.29V18H24v-1.57zM12 6c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z" />
+              </svg>
+              <span id="ghFollowersCount">—</span>
+            </span>
+          </div>
+          <div class="accent-line" style="background:linear-gradient(90deg, var(--primary), var(--accent))"></div>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" target="_blank" rel="noopener"
+          class="contact-card card hover-card rounded-2xl p-5 sm:p-6 block reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+              style="background:color-mix(in srgb, var(--accent) 12%, var(--surface));color:var(--accent)">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163m0-1.608c-3.264 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.684-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.684.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.684.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98C15.667.569 15.264.555 12 .555z" />
+                <path
+                  d="M12 6.848c-2.834 0-5.152 2.318-5.152 5.152s2.318 5.152 5.152 5.152 5.152-2.318 5.152-5.152-2.318-5.152-5.152-5.152zm0 8.704c-1.96 0-3.552-1.592-3.552-3.552s1.592-3.552 3.552-3.552 3.552 1.592 3.552 3.552-1.592 3.552-3.552 3.552zm4.908-8.108c-.768 0-1.392.624-1.392 1.392s.624 1.392 1.392 1.392 1.392-.624 1.392-1.392-.624-1.392-1.392-1.392z" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">
+                Instagram</p>
+              <p class="text-sm font-semibold" style="color:var(--text)">@hey_sam.in</p>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color:var(--text-light)" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+          <div class="accent-line" style="background:var(--accent)"></div>
+        </a>
+
+        <!-- Location -->
+        <div class="contact-card card hover-card rounded-2xl p-5 sm:p-6 reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+              style="background:color-mix(in srgb, var(--secondary) 12%, var(--surface));color:var(--secondary)">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">
+                Location &amp; Time</p>
+              <p class="text-sm font-semibold" style="color:var(--text)">Yeola, Nashik · <span class="font-mono text-xs"
+                  data-ist-clock style="color:var(--primary)">--:-- IST</span></p>
+            </div>
+          </div>
+          <div class="accent-line" style="background:var(--secondary)"></div>
+        </div>
+
+        <!-- Status banner -->
+        <div class="rounded-2xl p-5 sm:p-6 border reveal"
+          style="background:color-mix(in srgb, var(--success) 7%, var(--surface));border-color:color-mix(in srgb, var(--success) 25%, var(--border))">
+          <div class="flex items-start gap-3">
+            <span class="status-dot w-2.5 h-2.5 rounded-full mt-1 flex-shrink-0"
+              style="background:var(--success)"></span>
+            <div>
+              <p class="text-sm font-semibold mb-1" style="color:var(--text)">Available for opportunities</p>
+              <p class="text-xs leading-relaxed" style="color:var(--text-light)">Open to freelance projects,
+                internships, and full-time roles. Typical response time is within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ CONTACT FORM ============ -->
+      <div id="contact-form" class="lg:col-span-7 card rounded-2xl md:rounded-3xl overflow-hidden reveal">
+        <div class="h-1" style="background:linear-gradient(90deg, var(--primary), var(--secondary), var(--accent))">
+        </div>
+
+        <div class="p-6 sm:p-8 md:p-10">
+          <div class="flex items-center justify-between mb-7">
+            <h2 class="text-xl sm:text-2xl font-bold font-display">Send a Message</h2>
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
+              style="background:var(--surface-2);color:var(--text-light);border:1px solid var(--border)">24hr
+              response</span>
+          </div>
+
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <!-- Replace access_key with your own from web3forms.com -->
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-5">
+              <div>
+                <label for="name" class="block text-xs font-semibold mb-2 uppercase tracking-wider"
+                  style="color:var(--text-light)">Your Name <span style="color:var(--danger)">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="John Doe" class="form-input" />
+                <p class="error-msg text-xs mt-1.5 hidden" style="color:var(--danger)"></p>
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold mb-2 uppercase tracking-wider"
+                  style="color:var(--text-light)">Your Email <span style="color:var(--danger)">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com"
+                  class="form-input" />
+                <p class="error-msg text-xs mt-1.5 hidden" style="color:var(--danger)"></p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <span class="block text-xs font-semibold mb-2 uppercase tracking-wider"
+                style="color:var(--text-light)">Inquiry Type</span>
+              <div class="flex flex-wrap gap-2" id="topicPills">
+                <button type="button" class="topic-pill active px-3.5 py-1.5 rounded-full text-xs font-medium"
+                  data-topic="Freelance Project">Freelance Project</button>
+                <button type="button" class="topic-pill px-3.5 py-1.5 rounded-full text-xs font-medium"
+                  data-topic="Internship / Full-Time Role">Internship / Role</button>
+                <button type="button" class="topic-pill px-3.5 py-1.5 rounded-full text-xs font-medium"
+                  data-topic="Open-Source Collaboration">Collaboration</button>
+                <button type="button" class="topic-pill px-3.5 py-1.5 rounded-full text-xs font-medium"
+                  data-topic="General Inquiry">General</button>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <label for="subject" class="block text-xs font-semibold mb-2 uppercase tracking-wider"
+                style="color:var(--text-light)">Subject</label>
+              <input type="text" id="subject" name="subject" value="Freelance Project"
+                placeholder="Project Inquiry, Job Opportunity, etc." class="form-input" />
+            </div>
+
+            <div class="mb-6">
+              <label for="message" class="block text-xs font-semibold mb-2 uppercase tracking-wider"
+                style="color:var(--text-light)">Message <span style="color:var(--danger)">*</span></label>
+              <textarea id="message" name="message" rows="5" required
+                placeholder="Tell me about your project, timeline, and goals..."
+                class="form-input resize-none"></textarea>
+              <p class="error-msg text-xs mt-1.5 hidden" style="color:var(--danger)"></p>
+            </div>
+
+            <button type="submit" id="submitBtn"
+              class="w-full py-3.5 px-6 rounded-xl text-sm btn-invert flex justify-center items-center gap-2.5">
+              <span id="submitText">Send Message</span>
+              <svg id="submitArrow" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+              <svg id="submitSpinner" class="hidden animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                </path>
+              </svg>
+            </button>
+          </form>
+
+          <p class="text-xs mt-5 text-center" style="color:var(--text-muted)">
+            Your message and contact details remain strictly confidential.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ WHAT TO EXPECT ============ -->
+    <section class="mb-20">
+      <div class="text-center mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">Process</span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-bold mt-2 tracking-tight">How we collaborate</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 max-w-5xl mx-auto">
+        <div class="card hover-card rounded-2xl p-6 text-center reveal">
+          <div class="w-9 h-9 rounded-full mx-auto mb-4 flex items-center justify-center font-bold text-sm"
+            style="background:color-mix(in srgb, var(--primary) 12%, var(--surface));color:var(--primary)">1</div>
+          <h3 class="text-sm font-bold mb-2">Send a Message</h3>
+          <p class="text-xs leading-relaxed" style="color:var(--text-light)">Share your project scope, role details, or
+            questions.</p>
+          <div class="accent-line" style="background:var(--primary)"></div>
+        </div>
+        <div class="card hover-card rounded-2xl p-6 text-center reveal">
+          <div class="w-9 h-9 rounded-full mx-auto mb-4 flex items-center justify-center font-bold text-sm"
+            style="background:color-mix(in srgb, var(--primary) 12%, var(--surface));color:var(--primary)">2</div>
+          <h3 class="text-sm font-bold mb-2">Quick Review</h3>
+          <p class="text-xs leading-relaxed" style="color:var(--text-light)">Every inquiry is reviewed within 24 hours
+            on
+            business days.</p>
+          <div class="accent-line" style="background:var(--primary)"></div>
+        </div>
+        <div class="card hover-card rounded-2xl p-6 text-center reveal">
+          <div class="w-9 h-9 rounded-full mx-auto mb-4 flex items-center justify-center font-bold text-sm"
+            style="background:color-mix(in srgb, var(--secondary) 12%, var(--surface));color:var(--secondary)">3</div>
+          <h3 class="text-sm font-bold mb-2">Discovery</h3>
+          <p class="text-xs leading-relaxed" style="color:var(--text-light)">Align on requirements, architecture, and
+            delivery milestones.</p>
+          <div class="accent-line" style="background:var(--secondary)"></div>
+        </div>
+        <div class="card hover-card rounded-2xl p-6 text-center reveal">
+          <div class="w-9 h-9 rounded-full mx-auto mb-4 flex items-center justify-center font-bold text-sm"
+            style="background:color-mix(in srgb, var(--success) 12%, var(--surface));color:var(--success)">4</div>
+          <h3 class="text-sm font-bold mb-2">Execution</h3>
+          <p class="text-xs leading-relaxed" style="color:var(--text-light)">Iterative development with clear updates
+            and
+            clean handoff.</p>
+          <div class="accent-line" style="background:var(--success)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="mb-16 max-w-3xl mx-auto">
+      <div class="card rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-10 reveal">
+        <h2 class="font-display text-lg sm:text-xl font-bold mb-6">Frequently Asked Questions</h2>
+        <div class="space-y-3" id="faqList">
+          <div class="faq-item card rounded-xl p-4 cursor-pointer" style="background:var(--surface-2)">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm font-semibold">What's your response time?</p>
+              <svg class="faq-chevron w-4 h-4 shrink-0" style="color:var(--text-light)" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+            <div class="faq-answer text-xs leading-relaxed" style="color:var(--text-light)">I typically reply within 24
+              hours on weekdays. For urgent matters, email is the fastest way to reach me.</div>
+          </div>
+
+          <div class="faq-item card rounded-xl p-4 cursor-pointer" style="background:var(--surface-2)">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm font-semibold">What kind of projects do you take?</p>
+              <svg class="faq-chevron w-4 h-4 shrink-0" style="color:var(--text-light)" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+            <div class="faq-answer text-xs leading-relaxed" style="color:var(--text-light)">I'm open to freelance
+              projects, internships, and full-time positions — from web interfaces to desktop and IoT software.</div>
+          </div>
+
+          <div class="faq-item card rounded-xl p-4 cursor-pointer" style="background:var(--surface-2)">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm font-semibold">Do you work remotely?</p>
+              <svg class="faq-chevron w-4 h-4 shrink-0" style="color:var(--text-light)" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+            <div class="faq-answer text-xs leading-relaxed" style="color:var(--text-light)">Yes. I am available for
+              remote work worldwide and open to relocation for the right opportunity.</div>
+          </div>
+
+          <div class="faq-item card rounded-xl p-4 cursor-pointer" style="background:var(--surface-2)">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm font-semibold">Is my information kept private?</p>
+              <svg class="faq-chevron w-4 h-4 shrink-0" style="color:var(--text-light)" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+            <div class="faq-answer text-xs leading-relaxed" style="color:var(--text-light)">Yes. Your project details
+              and contact information are kept strictly confidential.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t" style="border-color:var(--border)">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 py-10 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-sm" style="color:var(--text-light)">© <span id="year"></span> Samarth Nagpure. All rights reserved.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="index.html" class="text-sm hover:underline" style="color:var(--text-light)">Home</a>
+        <a href="projects.html" class="text-sm hover:underline" style="color:var(--text-light)">Projects</a>
+        <a href="https://github.com/samarth-labs" target="_blank" rel="noopener" class="text-sm hover:underline"
+          style="color:var(--text-light)">GitHub</a>
+        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" target="_blank" rel="noopener"
+          class="text-sm hover:underline" style="color:var(--text-light)">LinkedIn</a>
+        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" target="_blank" rel="noopener"
+          class="text-sm hover:underline" style="color:var(--text-light)">Instagram</a>
+        <a href="mailto:samarthnagpure47@gmail.com" class="text-sm hover:underline"
+          style="color:var(--text-light)">Email</a>
+        <a href="admin.html" class="text-sm hover:underline" style="color:var(--primary)">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script src="public/js/config.js"></script>
+  <script src="public/js/supabase-client.js"></script>
+  <script src="public/js/portfolio-data.js"></script>
+  <script src="public/js/app.js"></script>
+  <script>
+    /* ============ COPY-FLASH EMAIL BUTTON ============ */
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const emailText = document.getElementById('emailText').textContent.trim();
+
+    copyEmailBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        await navigator.clipboard.writeText(emailText);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = emailText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      const card = document.getElementById('emailCard');
+      card.classList.add('flash');
+      copyEmailBtn.classList.add('copied');
+      copyEmailBtn.querySelector('.copy-label').textContent = 'copied';
+      setTimeout(() => {
+        card.classList.remove('flash');
+        copyEmailBtn.classList.remove('copied');
+        copyEmailBtn.querySelector('.copy-label').textContent = 'copy';
+      }, 1500);
+      window.toast('Email copied to clipboard', 'success');
+    });
+
+    /* ============ LIVE GITHUB FOLLOWERS ============ */
+    const GH_USER = 'samarth-labs';
+    const ghProfileLink = document.getElementById('ghProfileLink');
+    ghProfileLink.href = `https://github.com/${GH_USER}`;
+
+    async function loadGitHubFollowers() {
+      try {
+        const res = await fetch(`https://api.github.com/users/${GH_USER}`);
+        if (!res.ok) throw new Error('fetch failed');
+        const data = await res.json();
+        const followers = data.followers || 0;
+        document.getElementById('ghFollowersCount').textContent =
+          followers >= 1000 ? (followers / 1000).toFixed(1) + 'k' : followers;
+      } catch (e) {
+        document.getElementById('ghFollowersCount').textContent = '—';
+      }
+    }
+    loadGitHubFollowers();
+
+    /* ============ INQUIRY TOPIC PILLS ============ */
+    const topicPills = document.querySelectorAll('.topic-pill');
+    const subjectField = document.getElementById('subject');
+    topicPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        topicPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        subjectField.value = pill.dataset.topic;
+      });
+    });
+
+    /* ============ FAQ ACCORDION ============ */
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    /* ============ CONTACT FORM ============ */
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitText = document.getElementById('submitText');
+    const submitArrow = document.getElementById('submitArrow');
+    const submitSpinner = document.getElementById('submitSpinner');
+
+    function showFieldError(field, msg) {
+      field.classList.add('error');
+      const errorEl = field.parentElement.querySelector('.error-msg');
+      if (errorEl) { errorEl.textContent = msg; errorEl.classList.remove('hidden'); }
+    }
+    function clearFieldError(field) {
+      field.classList.remove('error');
+      const errorEl = field.parentElement.querySelector('.error-msg');
+      if (errorEl) { errorEl.textContent = ''; errorEl.classList.add('hidden'); }
+    }
+
+    ['name', 'email', 'message'].forEach(id => {
+      const field = document.getElementById(id);
+      field.addEventListener('input', () => clearFieldError(field));
+    });
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const nameField = document.getElementById('name');
+      const emailField = document.getElementById('email');
+      const messageField = document.getElementById('message');
+
+      [nameField, emailField, messageField].forEach(clearFieldError);
+
+      if (!nameField.value.trim()) { showFieldError(nameField, 'Please enter your name'); valid = false; }
+      if (!emailField.value.trim()) { showFieldError(emailField, 'Please enter your email'); valid = false; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)) { showFieldError(emailField, 'Please enter a valid email'); valid = false; }
+      if (!messageField.value.trim()) { showFieldError(messageField, 'Please enter a message'); valid = false; }
+
+      if (!valid) { window.toast('Please fix the highlighted fields', 'error'); return; }
+
+      submitBtn.disabled = true;
+      submitText.textContent = 'Sending...';
+      submitArrow.classList.add('hidden');
+      submitSpinner.classList.remove('hidden');
+
+      try {
+        await window.PortfolioStore.submitContact({
+          name: nameField.value.trim(),
+          email: emailField.value.trim(),
+          subject: document.getElementById('subject').value.trim(),
+          message: messageField.value.trim()
+        });
+        contactForm.reset();
+        subjectField.value = document.querySelector('.topic-pill.active')?.dataset.topic || '';
+        window.toast("Message saved! I'll get back to you soon.", 'success');
+      } catch (error) {
+        window.toast(error.message || 'Could not send message right now.', 'error');
+      }
+
+      submitBtn.disabled = false;
+      submitText.textContent = 'Send Message';
+      submitArrow.classList.remove('hidden');
+      submitSpinner.classList.add('hidden');
+    });
+  </script>
+</body>
+
+</html>

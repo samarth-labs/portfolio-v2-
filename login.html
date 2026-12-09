@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Samarth Nagpure</title>
+  <meta name="description" content="Sign in to the Samarth.dev portfolio admin dashboard." />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Cpath d='M36 34L20 50l16 16M64 34l16 16-16 16M55 28L45 72' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="public/css/styles.css" />
+</head>
+
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+  <div class="bg-grid"></div>
+  <div class="bg-spotlight"></div>
+  <div class="bg-noise"></div>
+
+  <!-- Header -->
+  <header class="glass-nav border-b" style="border-color:var(--border)">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight">
+        Samarth<span style="color:var(--primary)">.dev</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <div class="theme-pill" role="group" aria-label="Theme">
+          <button data-set="light" aria-label="Light theme" title="Light">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+          <button data-set="dim" aria-label="Dim theme" title="Dim">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button data-set="dark" aria-label="Dark theme" title="Dark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+            </svg>
+          </button>
+        </div>
+        <a href="index.html" class="px-4 py-2 rounded-full text-xs btn-ghost">← Back to Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-5 py-12">
+    <div class="w-full max-w-md reveal in">
+      <div class="card spotlight-card rounded-2xl p-7 sm:p-9">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-widest" style="color:var(--primary)">Protected Access</span>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl mt-1 tracking-tight">Admin Sign In</h1>
+          </div>
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center border"
+            style="background:var(--surface-2);border-color:var(--border);color:var(--primary)">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="serverWarning" class="hidden mb-5 rounded-xl p-3.5 text-xs border"
+          style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3);color:#fbbf24">
+          Supabase backend unavailable. Check your configuration in <code class="font-mono">public/js/config.js</code>
+          or run <code class="font-mono">npm start</code> for local fallback.
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="username" class="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+              style="color:var(--text-light)">Admin Email</label>
+            <input id="username" type="text" required autocomplete="username" placeholder="Enter admin email" class="form-input" />
+          </div>
+
+          <div>
+            <label for="password" class="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+              style="color:var(--text-light)">Password</label>
+            <div class="relative">
+              <input id="password" type="password" required autocomplete="current-password"
+                placeholder="Enter admin password" class="form-input pr-16" />
+              <button type="button" id="togglePassBtn"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono"
+                style="color:var(--text-muted)">show</button>
+            </div>
+          </div>
+
+          <p id="loginError" class="hidden text-xs font-medium" style="color:var(--danger)"></p>
+
+          <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl text-sm btn-primary flex items-center justify-center gap-2">
+            <span>Sign In to Admin CMS</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t text-xs flex items-center justify-between" style="border-color:var(--border);color:var(--text-muted)">
+          <span id="authModeLabel">Supabase Auth</span>
+          <span>Authorized access only</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script src="public/js/config.js"></script>
+  <script src="public/js/supabase-client.js"></script>
+  <script src="public/js/portfolio-data.js"></script>
+  <script src="public/js/app.js"></script>
+  <script>
+    (async function () {
+      const serverWarning = document.getElementById('serverWarning');
+      const authModeLabel = document.getElementById('authModeLabel');
+      const loginForm = document.getElementById('loginForm');
+      const loginError = document.getElementById('loginError');
+      const loginBtn = document.getElementById('loginBtn');
+      const passInput = document.getElementById('password');
+      const togglePassBtn = document.getElementById('togglePassBtn');
+
+      togglePassBtn.addEventListener('click', () => {
+        const isPass = passInput.type === 'password';
+        passInput.type = isPass ? 'text' : 'password';
+        togglePassBtn.textContent = isPass ? 'hide' : 'show';
+      });
+
+      if (window.PortfolioConfig && window.PortfolioConfig.hydrateFromServer) {
+        await window.PortfolioConfig.hydrateFromServer();
+      }
+
+      async function refreshMode() {
+        const mode = await window.PortfolioStore.getBackendMode();
+        if (mode === 'supabase') {
+          authModeLabel.textContent = 'Supabase Auth';
+          serverWarning.classList.add('hidden');
+        } else if (mode === 'api') {
+          authModeLabel.textContent = 'Node + SQLite Auth';
+          serverWarning.classList.add('hidden');
+        } else {
+          authModeLabel.textContent = 'Offline / Unconfigured';
+          serverWarning.classList.remove('hidden');
+        }
+        return mode;
+      }
+
+      const mode = await refreshMode();
+      if (mode !== 'local') {
+        try {
+          await window.PortfolioStore.authMe();
+          window.location.replace('admin.html');
+          return;
+        } catch (err) {
+          if (mode === 'api' && err.status && err.status !== 401) {
+            serverWarning.classList.remove('hidden');
+          }
+        }
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        loginBtn.disabled = true;
+
+        try {
+          await window.PortfolioStore.login(
+            document.getElementById('username').value.trim(),
+            passInput.value
+          );
+          window.toast('Signed in! Redirecting...', 'success');
+          setTimeout(() => { window.location.href = 'admin.html'; }, 350);
+        } catch (err) {
+          loginError.textContent = err.message || 'Sign in failed';
+          loginError.classList.remove('hidden');
+          loginBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

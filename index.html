@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samarth Nagpure — Software Developer</title>
+  <meta name="description"
+    content="Portfolio of Samarth Nagpure, a software developer in Yeola, Nashik engineering web applications, desktop software, AI interfaces, and IoT systems." />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Cpath d='M36 34L20 50l16 16M64 34l16 16-16 16M55 28L45 72' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="public/css/styles.css" />
+</head>
+
+<body class="overflow-x-hidden">
+  <div id="progress"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-spotlight"></div>
+  <div class="bg-noise"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50 border-b" style="border-color:var(--border)">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="font-display font-bold text-xl tracking-tight">
+        Samarth<span style="color:var(--primary)">.dev</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="#articles" class="nav-link">Articles</a>
+        <a href="#snippets" class="nav-link">Snippets</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-cmd-open class="cmd-trigger hidden lg:inline-flex" aria-label="Open command menu">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <span>Quick jump</span>
+          <span class="kbd">⌘K</span>
+        </button>
+
+        <div class="theme-pill" role="group" aria-label="Theme">
+          <button data-set="light" aria-label="Light theme" title="Light">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+          <button data-set="dim" aria-label="Dim theme" title="Dim">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button data-set="dark" aria-label="Dark theme" title="Dark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+            </svg>
+          </button>
+        </div>
+
+        <a href="#subscribe" class="hidden sm:inline-flex px-4 py-2 rounded-full text-xs btn-invert">
+          Subscribe
+        </a>
+
+        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border"
+          style="border-color:var(--border);color:var(--text)" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t" style="border-color:var(--border);background:var(--surface)">
+      <div class="flex flex-col p-4 gap-1">
+        <a href="index.html" class="py-2.5 px-4 rounded-xl text-sm font-semibold"
+          style="color:var(--primary);background:var(--surface-2)">Home</a>
+        <a href="projects.html" class="py-2.5 px-4 rounded-xl text-sm font-medium" style="color:var(--text)">Projects</a>
+        <a href="#articles" class="py-2.5 px-4 rounded-xl text-sm font-medium" style="color:var(--text)">Articles</a>
+        <a href="#snippets" class="py-2.5 px-4 rounded-xl text-sm font-medium" style="color:var(--text)">Snippets</a>
+        <a href="#about" class="py-2.5 px-4 rounded-xl text-sm font-medium" style="color:var(--text)">About</a>
+        <a href="contact.html" class="py-2.5 px-4 rounded-xl text-sm font-medium" style="color:var(--text)">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 md:pt-36 max-w-6xl mx-auto px-5 sm:px-6">
+
+    <!-- ============ HERO + INTERACTIVE TERMINAL ============ -->
+    <section class="mb-16 md:mb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 reveal in">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-medium mb-6 border"
+            style="background:var(--surface);border-color:var(--border);color:var(--text-light)">
+            <span class="status-dot w-2 h-2 rounded-full" style="background:var(--success)"></span>
+            <span id="heroStatusText">Open to opportunities</span>
+            <span style="color:var(--border-strong)">|</span>
+            <span class="font-mono text-[11px]" data-ist-clock>--:-- IST</span>
+          </div>
+
+          <h1 id="heroHeadline" class="font-display font-bold text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.06] tracking-tight mb-5">
+            Engineering reliable software across <span class="text-accent">web, AI &amp; IoT.</span>
+          </h1>
+
+          <p id="heroBio" class="text-base sm:text-lg max-w-xl leading-relaxed mb-7" style="color:var(--text-light)">
+            I'm <strong style="color:var(--text)">Samarth Nagpure</strong>, a software developer in Yeola, Nashik. I
+            design and ship responsive web interfaces, Java desktop systems, conversational AI apps, and hardware-connected
+            dashboards.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mb-7">
+            <a href="projects.html" class="px-6 py-3 rounded-xl text-sm btn-primary inline-flex items-center gap-2">
+              Explore Projects
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="contact.html" class="px-6 py-3 rounded-xl text-sm btn-ghost inline-flex items-center gap-2">
+              Get in Touch
+            </a>
+            <button type="button" id="heroCopyEmail" class="px-4 py-3 rounded-xl text-xs font-mono btn-ghost"
+              title="Copy email">
+              Copy Email
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-5 text-xs font-mono" style="color:var(--text-muted)">
+            <a href="https://github.com/samarth-labs" target="_blank" rel="noopener" class="hover:underline"
+              style="color:var(--text-light)">github.com/samarth-labs</a>
+            <span>·</span>
+            <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" target="_blank" rel="noopener"
+              class="hover:underline" style="color:var(--text-light)">LinkedIn</a>
+            <span>·</span>
+            <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" target="_blank" rel="noopener"
+              class="hover:underline" style="color:var(--text-light)">@hey_sam.in</a>
+          </div>
+        </div>
+
+        <!-- Interactive Live Developer Terminal -->
+        <div class="lg:col-span-6 reveal in">
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span style="background:#3f3f46"></span>
+                <span style="background:#52525b"></span>
+                <span style="background:#71717a"></span>
+              </div>
+              <span class="font-mono text-[11px]" style="color:#a1a1aa">samarth@yeola-nashik: ~</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded"
+                style="background:#18181b;color:#d4d4d8;border:1px solid #27272a">zsh</span>
+            </div>
+
+            <div class="terminal-body" id="termBody">
+              <div><span style="color:#ffffff">$</span> <span style="color:#a1a1aa">~</span> whoami</div>
+              <div class="mb-2" style="color:#d4d4d8">Samarth Nagpure — Software Developer (Yeola, Nashik)</div>
+
+              <div><span style="color:#ffffff">$</span> <span style="color:#a1a1aa">~</span> stack --core</div>
+              <div class="mb-2" style="color:#a1a1aa">JavaScript · Java · Python · MySQL · SQLite · ESP8266 · HTML/CSS</div>
+
+              <div><span style="color:#ffffff">$</span> <span style="color:#a1a1aa">~</span> featured --top</div>
+              <div class="mb-2" style="color:#a1a1aa">NEXSERA AI · NXr Vault OS · Smart Waste IoT · Billing Software</div>
+
+              <div class="text-xs" style="color:#71717a">Type <span style="color:#ffffff">help</span> or click a command
+                below to explore ↓</div>
+            </div>
+
+            <div class="px-4 py-2 flex flex-wrap gap-1.5 border-t" style="border-color:#18181b;background:#050507">
+              <button type="button" class="term-chip" data-term-cmd="help">help</button>
+              <button type="button" class="term-chip" data-term-cmd="projects">projects</button>
+              <button type="button" class="term-chip" data-term-cmd="skills">skills</button>
+              <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
+              <button type="button" class="term-chip" data-term-cmd="theme light">theme light</button>
+              <button type="button" class="term-chip" data-term-cmd="clear">clear</button>
+            </div>
+
+            <form id="termForm" class="terminal-input-row">
+              <span style="color:#ffffff">$</span>
+              <input id="termInput" class="terminal-input" type="text" placeholder="type a command (e.g. projects)..."
+                autocomplete="off" spellcheck="false" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECH MARQUEE STRIP ============ -->
+    <section class="mb-20 reveal">
+      <div class="marquee-wrap py-3 border-y" style="border-color:var(--border)">
+        <div class="marquee-track">
+          <span class="tag">JavaScript (ES6+)</span>
+          <span class="tag">Java Swing</span>
+          <span class="tag">Python</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">JDBC</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">ESP8266 IoT</span>
+          <span class="tag">iText PDF</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">UI Architecture</span>
+          <!-- duplicate for seamless loop -->
+          <span class="tag">JavaScript (ES6+)</span>
+          <span class="tag">Java Swing</span>
+          <span class="tag">Python</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">JDBC</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">ESP8266 IoT</span>
+          <span class="tag">iText PDF</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">UI Architecture</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ASYMMETRIC BENTO PROJECTS ============ -->
+    <section id="projects" class="mb-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">Selected Builds</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2 tracking-tight">Crafted Systems &amp; Interfaces</h2>
+        </div>
+        <a href="projects.html" class="text-sm font-semibold inline-flex items-center gap-1.5 hover:underline"
+          style="color:var(--primary)">
+          View full archive (6)
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Bento 1: NEXSERA Chat Bot (7 cols) with live mini chat mockup -->
+        <article class="lg:col-span-7 card spotlight-card hover-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="tag">AI / Web</span>
+                <span class="gh-chip" data-home-repo="codewithsamarthx/Ai-chat-bot">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <span class="stars">—</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="https://nexsera.netlify.app/" target="_blank" rel="noopener"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white" style="background:#8b5cf6">Live Demo ↗</a>
+                <a href="https://github.com/codewithsamarthx/Ai-chat-bot" target="_blank" rel="noopener"
+                  class="px-3 py-1.5 rounded-lg text-xs btn-ghost">Code</a>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl mb-2">NEXSERA Chat Bot</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color:var(--text-light)">
+              Conversational AI web application with real-time response rendering, context memory, and clean streaming
+              UI.
+            </p>
+          </div>
+
+          <!-- Interactive mini preview -->
+          <div class="rounded-xl p-4 border space-y-2.5 text-xs"
+            style="background:var(--surface-2);border-color:var(--border)">
+            <div class="flex justify-end">
+              <span class="px-3 py-1.5 rounded-xl rounded-br-sm"
+                style="background:var(--text);color:var(--bg)">Summarize retry backoff strategy</span>
+            </div>
+            <div class="flex justify-start">
+              <span class="px-3 py-1.5 rounded-xl rounded-bl-sm border"
+                style="background:var(--surface);border-color:var(--border);color:var(--text-light)">
+                Use <code class="font-mono" style="color:#a78bfa">base * 2^attempt + jitter</code> to avoid
+                thundering herds on recovery.
+              </span>
+            </div>
+          </div>
+          <div class="accent-line" style="background:#8b5cf6"></div>
+        </article>
+
+        <!-- Bento 2: NXr Vault OS (5 cols) with OS window preview -->
+        <article class="lg:col-span-5 card spotlight-card hover-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="tag">Web OS</span>
+              <div class="flex items-center gap-2">
+                <a href="https://samarth-labs.github.io/NXr-Vault-OS/" target="_blank" rel="noopener"
+                  class="px-3 py-1.5 rounded-lg text-xs btn-primary">Live ↗</a>
+                <a href="https://github.com/samarth-labs/NXr-Vault-OS" target="_blank" rel="noopener"
+                  class="px-3 py-1.5 rounded-lg text-xs btn-ghost">Code</a>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl mb-2">NXr Vault OS</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color:var(--text-light)">
+              Browser-based desktop operating interface with draggable window frames, taskbar, and encrypted vault UX.
+            </p>
+          </div>
+
+          <div class="rounded-xl border overflow-hidden" style="background:var(--surface-2);border-color:var(--border)">
+            <div class="px-3 py-2 border-b flex items-center justify-between" style="border-color:var(--border)">
+              <div class="flex gap-1.5">
+                <span class="w-2 h-2 rounded-full" style="background:#ef4444"></span>
+                <span class="w-2 h-2 rounded-full" style="background:#f59e0b"></span>
+                <span class="w-2 h-2 rounded-full" style="background:#10b981"></span>
+              </div>
+              <span class="font-mono text-[10px]" style="color:var(--text-muted)">vault://encrypted-store</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between text-xs font-mono">
+              <span style="color:var(--text-light)">Session Lock</span>
+              <span class="px-2 py-0.5 rounded" style="background:color-mix(in srgb, var(--primary) 16%, transparent);color:var(--primary)">ACTIVE</span>
+            </div>
+          </div>
+          <div class="accent-line" style="background:var(--secondary)"></div>
+        </article>
+
+        <!-- Bento 3: IoT Systems (5 cols) with interactive telemetry toggle -->
+        <article class="lg:col-span-5 card spotlight-card hover-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="tag">IoT · ESP8266</span>
+              <a href="projects.html" class="text-xs font-semibold hover:underline" style="color:#10b981">2 IoT
+                projects →</a>
+            </div>
+            <h3 class="font-display font-bold text-xl mb-2">Smart Waste &amp; Home Hub</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color:var(--text-light)">
+              Real-time sensor monitoring dashboards for municipal waste routing and connected home appliances.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 border space-y-3" style="background:var(--surface-2);border-color:var(--border)">
+            <div>
+              <div class="flex justify-between text-[11px] font-mono mb-1">
+                <span style="color:var(--text-light)">Sector A Bin Fill</span>
+                <span style="color:#10b981">72%</span>
+              </div>
+              <div class="h-1.5 rounded-full overflow-hidden" style="background:var(--surface-3)">
+                <div class="h-full rounded-full" style="width:72%;background:#10b981"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] font-mono" style="color:var(--text-light)">Smart Relay #01</span>
+              <button type="button" id="iotToggleBtn"
+                class="px-2.5 py-1 rounded-md text-[11px] font-mono border cursor-pointer"
+                style="background:rgba(16,185,129,0.14);border-color:#10b981;color:#10b981">
+                ONLINE · Toggle
+              </button>
+            </div>
+          </div>
+          <div class="accent-line" style="background:#10b981"></div>
+        </article>
+
+        <!-- Bento 4: Billing Software (7 cols) with Java invoice code preview -->
+        <article class="lg:col-span-7 card spotlight-card hover-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="tag">Java Swing · MySQL</span>
+              <a href="projects.html" class="px-3 py-1.5 rounded-lg text-xs btn-ghost" style="color:#f59e0b">Inspect Architecture →</a>
+            </div>
+            <h3 class="font-display font-bold text-xl mb-2">Enterprise Billing Software</h3>
+            <p class="text-sm leading-relaxed mb-4" style="color:var(--text-light)">
+              Desktop POS and billing system handling inventory decrements, customer ledgers, and automated iText PDF
+              invoices.
+            </p>
+          </div>
+
+          <div class="code-block">
+            <pre style="padding:14px 16px;font-size:12px"><code>public Invoice generateInvoice(Customer c, List&lt;CartItem&gt; items) {
+    items.forEach(i -&gt; inventory.decrement(i.getProduct(), i.getQty()));
+    inv.computeTotals();
+    PdfExporter.export(inv, "invoices/" + inv.getInvoiceNo() + ".pdf");
+    return inv;
+}</code></pre>
+          </div>
+          <div class="accent-line" style="background:#f59e0b"></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ GITHUB LIVE TELEMETRY + LANGUAGE BAR ============ -->
+    <section id="github" class="mb-24">
+      <div class="card spotlight-card rounded-2xl p-7 sm:p-10 reveal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">Open Source</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2 tracking-tight">Live GitHub Telemetry</h2>
+            <p class="mt-2 text-sm" style="color:var(--text-light)">
+              Fetched dynamically from <span class="font-mono">@samarth-labs</span> repositories on page load.
+            </p>
+          </div>
+          <a id="ghProfile" href="https://github.com/samarth-labs" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm btn-ghost self-start md:self-auto">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+            @samarth-labs
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6" id="ghStats">
+          <div class="rounded-xl p-5 text-center" style="background:var(--surface-2);border:1px solid var(--border)">
+            <div class="stat-num font-display font-bold text-3xl sm:text-4xl" style="color:#3b82f6"
+              data-counter="0">0</div>
+            <div class="text-[11px] uppercase tracking-widest mt-1.5 font-semibold" style="color:var(--text-light)">
+              Repositories</div>
+          </div>
+          <div class="rounded-xl p-5 text-center" style="background:var(--surface-2);border:1px solid var(--border)">
+            <div class="stat-num font-display font-bold text-3xl sm:text-4xl" style="color:#f59e0b"
+              data-counter="0">0</div>
+            <div class="text-[11px] uppercase tracking-widest mt-1.5 font-semibold" style="color:var(--text-light)">
+              Total Stars</div>
+          </div>
+          <div class="rounded-xl p-5 text-center" style="background:var(--surface-2);border:1px solid var(--border)">
+            <div class="stat-num font-display font-bold text-3xl sm:text-4xl" style="color:#8b5cf6"
+              data-counter="0">0</div>
+            <div class="text-[11px] uppercase tracking-widest mt-1.5 font-semibold" style="color:var(--text-light)">
+              Total Forks</div>
+          </div>
+          <div class="rounded-xl p-5 text-center" style="background:var(--surface-2);border:1px solid var(--border)">
+            <div class="stat-num font-display font-bold text-3xl sm:text-4xl" style="color:var(--text)"
+              data-counter="0">0</div>
+            <div class="text-[11px] uppercase tracking-widest mt-1.5 font-semibold" style="color:var(--text-light)">
+              Followers</div>
+          </div>
+        </div>
+
+        <!-- Language Breakdown -->
+        <div id="ghLangWrap" class="hidden mb-6 p-4 rounded-xl border"
+          style="background:var(--surface-2);border-color:var(--border)">
+          <div class="flex items-center justify-between text-xs mb-2.5">
+            <span class="font-semibold">Repository Language Mix</span>
+            <span class="font-mono text-[11px]" style="color:var(--text-muted)">by primary repo language</span>
+          </div>
+          <div id="ghLangBar" class="h-2 rounded-full overflow-hidden flex gap-0.5 mb-3"></div>
+          <div id="ghLangLegend" class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs"></div>
+        </div>
+
+        <div id="ghRepos" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE SNIPPET SANDBOX ============ -->
+    <section id="snippets" class="mb-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">Code Craft</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2 tracking-tight">Interactive Utility Snippets</h2>
+        </div>
+        <p class="text-sm max-w-md" style="color:var(--text-light)">
+          Test the debounce helper live below or copy any dependency-free utility directly to your clipboard.
+        </p>
+      </div>
+
+      <!-- Live Debounce Playground -->
+      <div class="card spotlight-card rounded-2xl p-5 sm:p-6 mb-6 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex-1">
+            <label for="debounceDemoInput" class="block text-xs font-mono uppercase tracking-wider mb-2"
+              style="color:var(--primary)">Live Sandbox · Debounce (400ms)</label>
+            <input id="debounceDemoInput" type="text" placeholder="Type fast here to watch debounced execution..."
+              class="form-input" />
+          </div>
+          <div class="flex gap-4 shrink-0 text-center">
+            <div class="px-4 py-2.5 rounded-xl border" style="background:var(--surface-2);border-color:var(--border)">
+              <div id="rawHits" class="font-mono font-bold text-lg">0</div>
+              <div class="text-[10px] uppercase tracking-wider" style="color:var(--text-muted)">Keystrokes</div>
+            </div>
+            <div class="px-4 py-2.5 rounded-xl border" style="background:var(--surface-2);border-color:var(--border)">
+              <div id="debouncedHits" class="font-mono font-bold text-lg" style="color:var(--primary)">0</div>
+              <div class="text-[10px] uppercase tracking-wider" style="color:var(--text-muted)">API Calls</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="snippetsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ============ ENGINEERING NOTES ============ -->
+    <section id="articles" class="mb-24">
+      <div class="flex items-end justify-between mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">Writing</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2 tracking-tight">Engineering Notes</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-mono hidden sm:inline-block" style="color:var(--text-muted)">Click any card to read</span>
+          <a href="admin.html" class="px-3 py-1.5 rounded-lg text-xs font-mono border hover:underline"
+            style="border-color:var(--border);color:var(--primary)">Manage in Admin ↗</a>
+        </div>
+      </div>
+
+      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="mb-24">
+      <div class="card spotlight-card rounded-2xl p-7 sm:p-11 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl p-6 border space-y-4"
+              style="background:var(--surface-2);border-color:var(--border)">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono uppercase tracking-wider" style="color:var(--primary)">Profile Spec</span>
+                <span class="text-xs font-mono" data-ist-clock style="color:var(--text-muted)">--:-- IST</span>
+              </div>
+              <dl class="space-y-3 text-sm border-t pt-4" style="border-color:var(--border)">
+                <div class="flex justify-between gap-4">
+                  <dt style="color:var(--text-light)">Name</dt>
+                  <dd class="font-semibold">Samarth Nagpure</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt style="color:var(--text-light)">Base</dt>
+                  <dd class="font-medium">Yeola, Nashik</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt style="color:var(--text-light)">GitHub</dt>
+                  <dd class="font-mono text-xs"><a href="https://github.com/samarth-labs" target="_blank" rel="noopener"
+                      style="color:var(--primary)">@samarth-labs</a></dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt style="color:var(--text-light)">Email</dt>
+                  <dd class="font-mono text-xs truncate"><a href="mailto:samarthnagpure47@gmail.com"
+                      style="color:var(--text)">samarthnagpure47@gmail.com</a></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">About</span>
+            <h2 id="aboutTitle" class="font-display font-bold text-3xl sm:text-4xl mt-2 mb-4 tracking-tight">
+              Turning ideas into dependable software.
+            </h2>
+            <p id="aboutP1" class="leading-relaxed mb-4 text-sm sm:text-base" style="color:var(--text-light)">
+              I'm Samarth Nagpure, a developer focused on building interfaces and systems that feel fast, predictable,
+              and purposeful — spanning browser OS simulations, AI assistants, Java/MySQL business software, and IoT
+              monitoring dashboards.
+            </p>
+            <p id="aboutP2" class="leading-relaxed mb-6 text-sm sm:text-base" style="color:var(--text-light)">
+              Press <span class="kbd">⌘K</span> (or <span class="kbd">Ctrl+K</span>) anywhere on the site to jump
+              between projects, switch themes, or copy my contact details.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="contact.html" class="px-5 py-2.5 rounded-xl text-sm btn-primary">Start a Conversation</a>
+              <a href="projects.html" class="px-5 py-2.5 rounded-xl text-sm btn-ghost">Explore Projects</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBSCRIBE ============ -->
+    <section id="subscribe" class="mb-24">
+      <div class="card spotlight-card rounded-2xl p-8 sm:p-12 text-center reveal">
+        <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">Updates</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl mt-2 mb-3 tracking-tight">
+          Stay updated on new builds &amp; notes
+        </h2>
+        <p class="mb-6 max-w-md mx-auto text-sm sm:text-base" style="color:var(--text-light)">
+          Get notified when new projects ship or engineering notes are published. Zero spam.
+        </p>
+        <form id="subForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" placeholder="you@example.com" required class="form-input flex-1" />
+          <button type="submit" class="px-6 py-3 rounded-xl text-sm btn-primary shrink-0">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t" style="border-color:var(--border)">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 py-10 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-sm" style="color:var(--text-light)">
+        © <span id="year"></span> Samarth Nagpure · Yeola, Nashik
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="projects.html" class="text-sm hover:underline" style="color:var(--text-light)">Projects</a>
+        <a href="contact.html" class="text-sm hover:underline" style="color:var(--text-light)">Contact</a>
+        <a href="https://github.com/samarth-labs" target="_blank" rel="noopener" class="text-sm hover:underline"
+          style="color:var(--text-light)">GitHub</a>
+        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" target="_blank" rel="noopener"
+          class="text-sm hover:underline" style="color:var(--text-light)">LinkedIn</a>
+        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" target="_blank" rel="noopener"
+          class="text-sm hover:underline" style="color:var(--text-light)">Instagram</a>
+        <a href="mailto:samarthnagpure47@gmail.com" class="text-sm hover:underline"
+          style="color:var(--text-light)">Email</a>
+        <a href="admin.html" class="text-sm hover:underline" style="color:var(--primary)">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Article Reader Modal -->
+  <div id="articleOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-label="Article reader">
+    <div class="detail-card card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto">
+      <div id="articleContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script src="public/js/config.js"></script>
+  <script src="public/js/supabase-client.js"></script>
+  <script src="public/js/portfolio-data.js"></script>
+  <script src="public/js/app.js"></script>
+  <script>
+    /* ============ HERO COPY EMAIL ============ */
+    document.getElementById('heroCopyEmail').addEventListener('click', () => {
+      window.copyText('samarthnagpure47@gmail.com', 'Email copied: samarthnagpure47@gmail.com');
+    });
+
+    /* ============ INTERACTIVE IOT TOGGLE ============ */
+    const iotBtn = document.getElementById('iotToggleBtn');
+    let iotOnline = true;
+    iotBtn.addEventListener('click', () => {
+      iotOnline = !iotOnline;
+      iotBtn.textContent = iotOnline ? 'ONLINE · Toggle' : 'STANDBY · Toggle';
+      iotBtn.style.color = iotOnline ? '#10b981' : '#f59e0b';
+      iotBtn.style.borderColor = iotOnline ? '#10b981' : '#f59e0b';
+      iotBtn.style.background = iotOnline ? 'rgba(16,185,129,0.14)' : 'rgba(245,158,11,0.14)';
+    });
+
+    /* ============ INTERACTIVE HERO TERMINAL ============ */
+    const termBody = document.getElementById('termBody');
+    const termForm = document.getElementById('termForm');
+    const termInput = document.getElementById('termInput');
+
+    const termResponses = {
+      help: 'Commands: whoami, projects, skills, github, contact, theme dark|dim|light, clear',
+      whoami: 'Samarth Nagpure — Software Developer based in Yeola, Nashik (IST).',
+      projects: '1) NEXSERA Chat Bot (AI)  2) NXr Vault OS (Web OS)  3) Smart Waste IoT  4) Billing Software (Java/MySQL)  5) Smart Home Hub  6) Cloud Storage UI',
+      skills: 'Languages: JavaScript, Java, Python, SQL | Web: HTML5, CSS3, Tailwind | Data: MySQL, SQLite, JDBC | IoT: ESP8266',
+      github: 'https://github.com/samarth-labs — live stats displayed in the GitHub Telemetry section below.',
+      contact: 'Email: samarthnagpure47@gmail.com | LinkedIn & Instagram linked in footer.'
+    };
+
+    function runTermCmd(raw) {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      const lower = cmd.toLowerCase();
+
+      if (lower === 'clear') {
+        termBody.innerHTML = '<div class="text-xs" style="color:#71717a">Terminal cleared. Type <span style="color:#ffffff">help</span> for commands.</div>';
+        return;
+      }
+
+      const cmdLine = document.createElement('div');
+      cmdLine.innerHTML = `<span style="color:#ffffff">$</span> <span style="color:#a1a1aa">~</span> ${cmd.replace(/</g, '&lt;')}`;
+      termBody.appendChild(cmdLine);
+
+      const outLine = document.createElement('div');
+      outLine.className = 'mb-2';
+      outLine.style.color = '#a1a1aa';
+
+      if (lower.startsWith('theme ')) {
+        const t = lower.split(/\s+/)[1];
+        if (['light', 'dim', 'dark'].includes(t)) {
+          window.setPortfolioTheme(t);
+          outLine.textContent = `Switched theme to "${t}".`;
+        } else {
+          outLine.textContent = 'Valid themes: dark, dim, light.';
+        }
+      } else if (termResponses[lower]) {
+        outLine.textContent = termResponses[lower];
+      } else {
+        outLine.textContent = `command not found: ${cmd}. Try "help".`;
+      }
+
+      termBody.appendChild(outLine);
+      termBody.scrollTop = termBody.scrollHeight;
+    }
+
+    termForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runTermCmd(termInput.value);
+      termInput.value = '';
+    });
+
+    document.querySelectorAll('[data-term-cmd]').forEach(btn => {
+      btn.addEventListener('click', () => runTermCmd(btn.dataset.termCmd));
+    });
+
+    /* ============ LIVE DEBOUNCE SANDBOX ============ */
+    const debounceInput = document.getElementById('debounceDemoInput');
+    const rawHitsEl = document.getElementById('rawHits');
+    const debouncedHitsEl = document.getElementById('debouncedHits');
+    let rawCount = 0;
+    let debouncedCount = 0;
+    let demoTimer;
+
+    debounceInput.addEventListener('input', () => {
+      rawCount++;
+      rawHitsEl.textContent = rawCount;
+      clearTimeout(demoTimer);
+      demoTimer = setTimeout(() => {
+        debouncedCount++;
+        debouncedHitsEl.textContent = debouncedCount;
+      }, 400);
+    });
+
+    /* ============ LIVE GITHUB TELEMETRY + LANGUAGE BAR ============ */
+    const GH_USER = 'samarth-labs';
+    const ghProfile = document.getElementById('ghProfile');
+    ghProfile.href = `https://github.com/${GH_USER}`;
+    const counters = document.querySelectorAll('#ghStats [data-counter]');
+
+    const langColors = {
+      JavaScript: '#facc15',
+      HTML: '#f97316',
+      CSS: '#38bdf8',
+      Java: '#ef4444',
+      Python: '#10b981',
+      TypeScript: '#3b82f6'
+    };
+
+    async function loadGitHub() {
+      try {
+        const userRes = await fetch(`https://api.github.com/users/${GH_USER}`);
+        if (!userRes.ok) throw new Error('user fetch failed');
+        const user = await userRes.json();
+
+        const reposRes = await fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100`);
+        if (!reposRes.ok) throw new Error('repos fetch failed');
+        const repos = await reposRes.json();
+
+        const stars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+        const forks = repos.reduce((s, r) => s + (r.forks_count || 0), 0);
+
+        animateCounter(counters[0], user.public_repos || 0);
+        animateCounter(counters[1], stars);
+        animateCounter(counters[2], forks);
+        animateCounter(counters[3], user.followers || 0);
+
+        // Update home bento star badges
+        document.querySelectorAll('[data-home-repo]').forEach(chip => {
+          const match = repos.find(r => r.full_name.toLowerCase() === chip.dataset.homeRepo.toLowerCase());
+          const starEl = chip.querySelector('.stars');
+          if (starEl && match) starEl.textContent = match.stargazers_count;
+        });
+
+        // Language distribution
+        const langMap = {};
+        repos.forEach(r => {
+          if (r.language) langMap[r.language] = (langMap[r.language] || 0) + 1;
+        });
+        const langEntries = Object.entries(langMap).sort((a, b) => b[1] - a[1]);
+        const totalLangRepos = langEntries.reduce((s, [, count]) => s + count, 0);
+
+        if (totalLangRepos > 0) {
+          document.getElementById('ghLangWrap').classList.remove('hidden');
+          document.getElementById('ghLangBar').innerHTML = langEntries.map(([lang, count]) => {
+            const pct = ((count / totalLangRepos) * 100).toFixed(1);
+            const c = langColors[lang] || '#94a3b8';
+            return `<div style="width:${pct}%;background:${c}" title="${lang} (${pct}%)"></div>`;
+          }).join('');
+          document.getElementById('ghLangLegend').innerHTML = langEntries.slice(0, 6).map(([lang, count]) => {
+            const pct = Math.round((count / totalLangRepos) * 100);
+            const c = langColors[lang] || '#94a3b8';
+            return `<span class="inline-flex items-center gap-1.5" style="color:var(--text-light)"><span class="w-2 h-2 rounded-full" style="background:${c}"></span><span>${lang}</span><span class="font-mono" style="color:var(--text-muted)">${pct}%</span></span>`;
+          }).join('');
+        }
+
+        const topRepos = repos
+          .filter(r => !r.fork)
+          .sort((a, b) => b.stargazers_count - a.stargazers_count)
+          .slice(0, 4);
+
+        const wrap = document.getElementById('ghRepos');
+        wrap.innerHTML = topRepos.map(r => `
+          <a href="${r.html_url}" target="_blank" rel="noopener"
+             class="card spotlight-card hover-card rounded-xl p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-sm truncate">${r.name}</span>
+                ${r.language ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded" style="background:var(--surface-2);color:var(--text-light)">${r.language}</span>` : ''}
+              </div>
+              <div class="text-xs truncate mt-1" style="color:var(--text-light)">${r.description || 'Open-source repository'}</div>
+            </div>
+            <div class="flex items-center gap-3 text-xs shrink-0 font-mono" style="color:var(--text-light)">
+              <span>★ ${r.stargazers_count}</span>
+              <span>⑂ ${r.forks_count}</span>
+            </div>
+          </a>
+        `).join('');
+      } catch (e) {
+        console.warn('GitHub load failed:', e);
+        counters.forEach(c => c.textContent = '—');
+      }
+    }
+
+    function animateCounter(el, target) {
+      const duration = 1000;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const value = Math.floor(eased * target);
+        el.textContent = value >= 1000 ? (value / 1000).toFixed(1) + 'k' : value;
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = target >= 1000 ? (target / 1000).toFixed(1) + 'k' : target;
+      }
+      requestAnimationFrame(step);
+    }
+
+    loadGitHub();
+
+    /* ============ SUBSCRIBE FORM (SQLITE API) ============ */
+    document.getElementById('subForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const email = (input.value || '').trim();
+      if (!email) return;
+      try {
+        await window.PortfolioStore.subscribeEmail(email);
+        window.toast('Subscribed! Thanks for joining.', 'success');
+        input.value = '';
+      } catch (err) {
+        window.toast(err.message || 'Could not subscribe right now', 'error');
+      }
+    });
+
+    /* ============ DYNAMIC CMS RENDERING (SQLITE API + FALLBACK) ============ */
+    let cmsData = window.PortfolioStore.getData();
+    const articlePalette = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#06b6d4', '#f43f5e'];
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function applyPortfolioData(data) {
+      cmsData = data;
+      const p = cmsData.profile || {};
+
+      document.getElementById('heroStatusText').textContent = p.statusText || 'Open to opportunities';
+      if (p.heroHeadline) document.getElementById('heroHeadline').innerHTML = p.heroHeadline;
+      if (p.heroBio) document.getElementById('heroBio').innerHTML = p.heroBio;
+      if (p.aboutTitle) document.getElementById('aboutTitle').textContent = p.aboutTitle;
+      if (p.aboutParagraph1) document.getElementById('aboutP1').textContent = p.aboutParagraph1;
+      if (p.aboutParagraph2) document.getElementById('aboutP2').textContent = p.aboutParagraph2;
+
+      const snippetsGrid = document.getElementById('snippetsGrid');
+      snippetsGrid.innerHTML = (cmsData.snippets || []).map(s => `
+        <div class="reveal in">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-sm font-semibold">${escapeHtml(s.title)}</span>
+            <span class="tag">${escapeHtml(s.lang || 'javascript')}</span>
+          </div>
+          <div class="code-block" data-code>
+            <button class="copy-btn" aria-label="Copy code">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              copy
+            </button>
+            <pre><code>${escapeHtml(s.code)}</code></pre>
+          </div>
+        </div>
+      `).join('');
+      snippetsGrid.querySelectorAll('.code-block[data-code]').forEach(window.wireCopyButton);
+
+      const articlesGrid = document.getElementById('articlesGrid');
+      articlesGrid.innerHTML = (cmsData.articles || []).map((a, idx) => {
+        const accentColor = articlePalette[idx % articlePalette.length];
+        return `
+        <article class="card spotlight-card hover-card article-clickable rounded-2xl p-6 flex flex-col reveal in"
+          data-article-id="${escapeHtml(a.id)}" tabindex="0" role="button">
+          <div class="flex items-center justify-between mb-4">
+            <span class="tag" style="color:${accentColor}">${escapeHtml(a.tag || 'engineering')}</span>
+            <span class="text-xs" style="color:var(--text-light)">${escapeHtml(a.readTime || '5 min')}</span>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2.5 leading-snug">${escapeHtml(a.title)}</h3>
+          <p class="text-sm leading-relaxed mb-5 flex-1" style="color:var(--text-light)">${escapeHtml(a.excerpt || a.summary)}</p>
+          <div class="flex items-center justify-between text-xs pt-4 border-t" style="border-color:var(--border)">
+            <span style="color:var(--text-muted)">${escapeHtml(a.date)}</span>
+            <span class="font-semibold" style="color:${accentColor}">Read →</span>
+          </div>
+          <div class="accent-line" style="background:${accentColor}"></div>
+        </article>`;
+      }).join('');
+
+      articlesGrid.querySelectorAll('[data-article-id]').forEach(card => {
+        card.addEventListener('click', () => openArticle(card.dataset.articleId));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openArticle(card.dataset.articleId);
+          }
+        });
+      });
+    }
+
+    async function renderPortfolioContent() {
+      applyPortfolioData(window.PortfolioStore.getData());
+      const live = await window.PortfolioStore.loadLive();
+      if (live && live.data) applyPortfolioData(live.data);
+    }
+
+    const articleOverlay = document.getElementById('articleOverlay');
+    const articleContent = document.getElementById('articleContent');
+
+    function openArticle(key) {
+      const a = cmsData.articles.find(item => item.id === key);
+      if (!a) return;
+      articleContent.innerHTML = `
+        <div class="p-6 sm:p-8">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="tag">${escapeHtml(a.tag)}</span>
+              <span class="text-xs" style="color:var(--text-light)">${escapeHtml(a.date)} · ${escapeHtml(a.readTime || '5 min')}</span>
+            </div>
+            <button onclick="closeArticle()" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+              style="background:var(--surface-2);border:1px solid var(--border);color:var(--text)" aria-label="Close">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold mb-4 leading-tight">${escapeHtml(a.title)}</h3>
+          <p class="text-sm sm:text-base leading-relaxed mb-6" style="color:var(--text-light)">${escapeHtml(a.summary)}</p>
+          <h4 class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--primary)">Key Takeaways</h4>
+          <ul class="space-y-2.5 mb-6">
+            ${(a.points || []).map(pt => `<li class="flex items-start gap-2.5 text-sm leading-relaxed" style="color:var(--text-light)"><svg class="w-4 h-4 mt-0.5 shrink-0" style="color:var(--primary)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>${escapeHtml(pt)}</span></li>`).join('')}
+          </ul>
+          <div class="pt-4 border-t flex items-center justify-between" style="border-color:var(--border)">
+            <span class="text-xs" style="color:var(--text-muted)">Written by Samarth Nagpure</span>
+            <button onclick="closeArticle()" class="px-4 py-2 rounded-xl text-xs btn-ghost">Close</button>
+          </div>
+        </div>
+      `;
+      articleOverlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticle() {
+      articleOverlay.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    window.openArticle = openArticle;
+    window.closeArticle = closeArticle;
+
+    articleOverlay.addEventListener('click', (e) => {
+      if (e.target === articleOverlay) closeArticle();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && articleOverlay.classList.contains('show')) closeArticle();
+    });
+
+    renderPortfolioContent();
+    window.addEventListener('storage', (e) => {
+      if (e.key === window.PortfolioStore.STORAGE_KEY) renderPortfolioContent();
+    });
+
+    /* ============ SCROLL-SPY ACTIVE NAV ============ */
+    const sectionIds = ['articles', 'snippets', 'about'];
+    const sectionLinks = document.querySelectorAll('header nav a.nav-link');
+    window.onPortfolioScroll = function () {
+      let current = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 180) current = id;
+      }
+      sectionLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === 'index.html') {
+          link.classList.toggle('active', current === '');
+        } else if (href && href.startsWith('#')) {
+          link.classList.toggle('active', href.slice(1) === current);
+        }
+      });
+    };
+  </script>
+</body>
+
+</html>

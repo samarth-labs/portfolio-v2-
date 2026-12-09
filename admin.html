@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS | Samarth Nagpure</title>
+  <meta name="description" content="Full-stack SQLite CMS for managing articles, projects, snippets, and messages." />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Cpath d='M36 34L20 50l16 16M64 34l16 16-16 16M55 28L45 72' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="public/css/styles.css" />
+</head>
+
+<body class="overflow-x-hidden">
+  <div id="progress"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-spotlight"></div>
+  <div class="bg-noise"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50 border-b" style="border-color:var(--border)">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="font-display font-bold text-xl tracking-tight">
+          Samarth<span style="color:var(--primary)">.dev</span>
+        </a>
+        <span class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded border"
+          style="background:var(--surface-2);border-color:var(--border-strong);color:var(--primary)">
+          Admin
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="admin.html" class="nav-link active">Admin</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <span id="backendModeBadge" class="hidden sm:inline-flex font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded border"
+          style="background:var(--surface-2);border-color:var(--border);color:var(--text-muted)"></span>
+        <span id="adminUserBadge" class="hidden lg:inline-flex font-mono text-xs px-2.5 py-1 rounded-lg border"
+          style="background:var(--surface-2);border-color:var(--border);color:var(--text-light)"></span>
+
+        <div class="theme-pill" role="group" aria-label="Theme">
+          <button data-set="light" aria-label="Light theme" title="Light">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+          <button data-set="dim" aria-label="Dim theme" title="Dim">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button data-set="dark" aria-label="Dark theme" title="Dark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" id="logoutBtn" class="hidden sm:inline-flex px-4 py-2 rounded-full text-xs btn-ghost">
+          Sign Out
+        </button>
+
+        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border"
+          style="border-color:var(--border);color:var(--text)" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t" style="border-color:var(--border);background:var(--surface)">
+      <div class="flex flex-col p-4 gap-1">
+        <a href="index.html" class="py-2.5 px-4 rounded-xl text-sm font-medium" style="color:var(--text)">Home</a>
+        <a href="projects.html" class="py-2.5 px-4 rounded-xl text-sm font-medium" style="color:var(--text)">Projects</a>
+        <a href="contact.html" class="py-2.5 px-4 rounded-xl text-sm font-medium" style="color:var(--text)">Contact</a>
+        <a href="admin.html" class="py-2.5 px-4 rounded-xl text-sm font-semibold"
+          style="color:var(--primary);background:var(--surface-2)">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="adminApp" class="pt-28 md:pt-32 max-w-6xl mx-auto px-5 sm:px-6 pb-16 hidden">
+
+    <!-- ============ PAGE HEADER + STATS ============ -->
+    <section class="mb-8 reveal in">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">SQLite Backend CMS</span>
+          <h1 class="font-display font-bold text-3xl sm:text-4xl mt-1.5 tracking-tight">
+            Portfolio Control Panel
+          </h1>
+          <p class="text-sm mt-1.5" style="color:var(--text-light)">
+            All edits persist in <code class="font-mono text-xs">portfolio.db</code> and update the main site immediately.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="index.html#articles" class="px-4 py-2.5 rounded-xl text-xs btn-primary">Preview Main Page ↗</a>
+          <button type="button" id="exportJsonBtn" class="px-4 py-2.5 rounded-xl text-xs btn-ghost">Export JSON Backup</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="card rounded-xl p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider" style="color:var(--text-muted)">Articles</div>
+          <div id="statArticles" class="font-display font-bold text-2xl mt-1" style="color:var(--primary)">0</div>
+        </div>
+        <div class="card rounded-xl p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider" style="color:var(--text-muted)">Projects</div>
+          <div id="statProjects" class="font-display font-bold text-2xl mt-1" style="color:#8b5cf6">0</div>
+        </div>
+        <div class="card rounded-xl p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider" style="color:var(--text-muted)">Snippets</div>
+          <div id="statSnippets" class="font-display font-bold text-2xl mt-1" style="color:#f59e0b">0</div>
+        </div>
+        <div class="card rounded-xl p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider" style="color:var(--text-muted)">Inbox</div>
+          <div id="statMessages" class="font-display font-bold text-2xl mt-1" style="color:#10b981">0</div>
+        </div>
+        <div class="card rounded-xl p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider" style="color:var(--text-muted)">Subscribers</div>
+          <div id="statSubscribers" class="font-display font-bold text-2xl mt-1" style="color:#06b6d4">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TABS ============ -->
+    <div class="flex flex-wrap gap-2 mb-6 border-b pb-4" style="border-color:var(--border)">
+      <button type="button" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold" data-tab="articles">Articles</button>
+      <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="projects">Projects</button>
+      <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="snippets">Snippets</button>
+      <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="messages">Messages <span id="unreadBadge" class="ml-1 font-mono"></span></button>
+      <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="subscribers">Subscribers</button>
+      <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="profile">Profile &amp; Password</button>
+    </div>
+
+    <!-- ============ TAB: ARTICLES ============ -->
+    <section id="tab-articles" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 card rounded-2xl p-5">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 class="font-display font-bold text-lg">Published Articles</h2>
+          <button type="button" id="newArticleBtn" class="px-3.5 py-1.5 rounded-lg text-xs btn-primary">+ New</button>
+        </div>
+        <input id="adminArticleSearch" type="text" placeholder="Filter articles..." class="form-input text-xs py-2 mb-4" />
+        <div id="adminArticleList" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="lg:col-span-7 card rounded-2xl p-6 sm:p-7">
+        <h2 id="articleFormHeading" class="font-display font-bold text-xl mb-5">Create New Article</h2>
+        <form id="articleForm" class="space-y-4">
+          <input type="hidden" id="artId" />
+          <div>
+            <label for="artTitle" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Title *</label>
+            <input id="artTitle" type="text" required placeholder="Article headline..." class="form-input" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="artTag" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Tag</label>
+              <input id="artTag" type="text" required placeholder="engineering" class="form-input" />
+            </div>
+            <div>
+              <label for="artDate" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Date</label>
+              <input id="artDate" type="text" required class="form-input" />
+            </div>
+            <div>
+              <label for="artReadTime" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Read Time</label>
+              <input id="artReadTime" type="text" required placeholder="6 min" class="form-input" />
+            </div>
+          </div>
+          <div>
+            <label for="artExcerpt" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Card Excerpt *</label>
+            <textarea id="artExcerpt" rows="2" required class="form-input resize-none"></textarea>
+          </div>
+          <div>
+            <label for="artSummary" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Full Summary *</label>
+            <textarea id="artSummary" rows="3" required class="form-input resize-none"></textarea>
+          </div>
+          <div>
+            <label for="artPoints" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Key Takeaways (one per line)</label>
+            <textarea id="artPoints" rows="4" class="form-input font-mono text-xs resize-y"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl text-sm btn-primary">Save &amp; Publish</button>
+            <button type="button" id="cancelArticleEditBtn" class="px-4 py-2.5 rounded-xl text-sm btn-ghost">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ TAB: PROJECTS ============ -->
+    <section id="tab-projects" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 card rounded-2xl p-5">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 class="font-display font-bold text-lg">Portfolio Projects</h2>
+          <button type="button" id="newProjectBtn" class="px-3.5 py-1.5 rounded-lg text-xs btn-primary">+ New</button>
+        </div>
+        <div id="adminProjectList" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="lg:col-span-7 card rounded-2xl p-6 sm:p-7">
+        <h2 id="projectFormHeading" class="font-display font-bold text-xl mb-5">Create New Project</h2>
+        <form id="projectForm" class="space-y-4">
+          <input type="hidden" id="projId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="projTitle" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Project Title *</label>
+              <input id="projTitle" type="text" required class="form-input" />
+            </div>
+            <div>
+              <label for="projLabel" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Display Label *</label>
+              <input id="projLabel" type="text" required placeholder="AI / Web" class="form-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="projCat" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Filter Categories</label>
+              <input id="projCat" type="text" required placeholder="web ui ai iot desktop" class="form-input" />
+            </div>
+            <div>
+              <label for="projColor" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Accent Color</label>
+              <div class="flex items-center gap-2">
+                <input id="projColor" type="color" value="#8b5cf6" class="w-11 h-10 rounded-lg border cursor-pointer bg-transparent" style="border-color:var(--border)" />
+                <div class="flex gap-1.5">
+                  <button type="button" class="w-6 h-6 rounded-full" style="background:#8b5cf6" data-pick-color="#8b5cf6"></button>
+                  <button type="button" class="w-6 h-6 rounded-full" style="background:#3b82f6" data-pick-color="#3b82f6"></button>
+                  <button type="button" class="w-6 h-6 rounded-full" style="background:#10b981" data-pick-color="#10b981"></button>
+                  <button type="button" class="w-6 h-6 rounded-full" style="background:#f59e0b" data-pick-color="#f59e0b"></button>
+                  <button type="button" class="w-6 h-6 rounded-full" style="background:#06b6d4" data-pick-color="#06b6d4"></button>
+                  <button type="button" class="w-6 h-6 rounded-full" style="background:#f43f5e" data-pick-color="#f43f5e"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="projDesc" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Description *</label>
+            <textarea id="projDesc" rows="3" required class="form-input resize-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="projTech" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Tech Tags (comma-separated)</label>
+              <input id="projTech" type="text" placeholder="JavaScript, API, UI" class="form-input" />
+            </div>
+            <div>
+              <label for="projRepo" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">GitHub Repo Slug (optional)</label>
+              <input id="projRepo" type="text" placeholder="samarth-labs/NXr-Vault-OS" class="form-input font-mono text-xs" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="projLive" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Live URL</label>
+              <input id="projLive" type="url" placeholder="https://..." class="form-input font-mono text-xs" />
+            </div>
+            <div>
+              <label for="projGithub" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">GitHub URL</label>
+              <input id="projGithub" type="url" placeholder="https://github.com/..." class="form-input font-mono text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label for="projFeatures" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Features (one per line)</label>
+            <textarea id="projFeatures" rows="3" class="form-input text-xs resize-y"></textarea>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
+            <input id="projFeatured" type="checkbox" class="rounded" />
+            <span>Mark as Featured Project</span>
+          </label>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl text-sm btn-primary">Save Project</button>
+            <button type="button" id="cancelProjectEditBtn" class="px-4 py-2.5 rounded-xl text-sm btn-ghost">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ TAB: SNIPPETS ============ -->
+    <section id="tab-snippets" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 card rounded-2xl p-5">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 class="font-display font-bold text-lg">Code Snippets</h2>
+          <button type="button" id="newSnippetBtn" class="px-3.5 py-1.5 rounded-lg text-xs btn-primary">+ New</button>
+        </div>
+        <div id="adminSnippetList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="lg:col-span-7 card rounded-2xl p-6 sm:p-7">
+        <h2 id="snippetFormHeading" class="font-display font-bold text-xl mb-5">Create New Snippet</h2>
+        <form id="snippetForm" class="space-y-4">
+          <input type="hidden" id="snipId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="snipTitle" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Title *</label>
+              <input id="snipTitle" type="text" required class="form-input" />
+            </div>
+            <div>
+              <label for="snipLang" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Language</label>
+              <input id="snipLang" type="text" required placeholder="javascript" class="form-input" />
+            </div>
+          </div>
+          <div>
+            <label for="snipCode" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Code *</label>
+            <textarea id="snipCode" rows="9" required class="form-input font-mono text-xs resize-y"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded-xl text-sm btn-primary">Save Snippet</button>
+            <button type="button" id="cancelSnippetEditBtn" class="px-4 py-2.5 rounded-xl text-sm btn-ghost">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ TAB: MESSAGES ============ -->
+    <section id="tab-messages" class="hidden card rounded-2xl p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-display font-bold text-xl">Contact Inbox</h2>
+          <p class="text-xs mt-1" style="color:var(--text-light)">Submissions sent through contact.html stored in SQLite.</p>
+        </div>
+      </div>
+      <div id="adminMessagesList" class="space-y-3"></div>
+    </section>
+
+    <!-- ============ TAB: SUBSCRIBERS ============ -->
+    <section id="tab-subscribers" class="hidden card rounded-2xl p-6 sm:p-8">
+      <div class="mb-6">
+        <h2 class="font-display font-bold text-xl">Newsletter Subscribers</h2>
+        <p class="text-xs mt-1" style="color:var(--text-light)">Emails collected from the subscribe form on index.html.</p>
+      </div>
+      <div id="adminSubscribersList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ============ TAB: PROFILE & PASSWORD ============ -->
+    <section id="tab-profile" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 card rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display font-bold text-xl mb-5">Hero &amp; About Copy</h2>
+        <form id="profileForm" class="space-y-4">
+          <div>
+            <label for="profStatus" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Status Badge</label>
+            <input id="profStatus" type="text" required class="form-input" />
+          </div>
+          <div>
+            <label for="profHeadline" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Hero Headline</label>
+            <input id="profHeadline" type="text" required class="form-input font-mono text-xs" />
+          </div>
+          <div>
+            <label for="profHeroBio" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Hero Intro</label>
+            <textarea id="profHeroBio" rows="3" required class="form-input resize-y"></textarea>
+          </div>
+          <div>
+            <label for="profAboutTitle" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">About Heading</label>
+            <input id="profAboutTitle" type="text" required class="form-input" />
+          </div>
+          <div>
+            <label for="profAbout1" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">About Paragraph 1</label>
+            <textarea id="profAbout1" rows="3" required class="form-input resize-y"></textarea>
+          </div>
+          <div>
+            <label for="profAbout2" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">About Paragraph 2</label>
+            <textarea id="profAbout2" rows="2" required class="form-input resize-y"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-2.5 rounded-xl text-sm btn-primary">Save Profile Copy</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-5 card rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display font-bold text-xl mb-2">Change Admin Password</h2>
+        <p class="text-xs mb-5" style="color:var(--text-light)">Updates your salted scrypt password hash in SQLite.</p>
+        <form id="passwordForm" class="space-y-4">
+          <div>
+            <label for="currPass" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Current Password</label>
+            <input id="currPass" type="password" required class="form-input" />
+          </div>
+          <div>
+            <label for="newPass" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">New Password (min 6 chars)</label>
+            <input id="newPass" type="password" required minlength="6" class="form-input" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm btn-invert">Update Password</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script src="public/js/config.js"></script>
+  <script src="public/js/supabase-client.js"></script>
+  <script src="public/js/portfolio-data.js"></script>
+  <script src="public/js/app.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      if (window.PortfolioConfig && window.PortfolioConfig.hydrateFromServer) {
+        await window.PortfolioConfig.hydrateFromServer();
+      }
+      const mode = await window.PortfolioStore.getBackendMode();
+      if (mode === 'local') {
+        window.location.replace('login.html');
+        return;
+      }
+
+      let currentUser = null;
+      try {
+        const res = await window.PortfolioStore.authMe();
+        currentUser = res.user;
+      } catch {
+        window.location.replace('login.html');
+        return;
+      }
+
+      document.getElementById('adminApp').classList.remove('hidden');
+      const modeBadge = document.getElementById('backendModeBadge');
+      modeBadge.textContent = mode === 'supabase' ? 'Supabase Postgres' : 'Node + SQLite';
+      modeBadge.classList.remove('hidden');
+
+      const badge = document.getElementById('adminUserBadge');
+      badge.textContent = `@${currentUser.username || currentUser.email || 'admin'}`;
+      badge.classList.remove('hidden');
+
+      let data = { profile: {}, articles: [], snippets: [], projects: [] };
+      let messages = [];
+      let subscribers = [];
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      async function reloadAll() {
+        const [portfolioRes, msgRes, subRes] = await Promise.all([
+          window.PortfolioStore.loadLive(),
+          window.PortfolioStore.getMessages(),
+          window.PortfolioStore.getSubscribers()
+        ]);
+        data = portfolioRes.data || portfolioRes;
+        messages = msgRes.messages || [];
+        subscribers = subRes.subscribers || [];
+        renderAll();
+      }
+
+      function renderAll() {
+        document.getElementById('statArticles').textContent = data.articles.length;
+        document.getElementById('statProjects').textContent = data.projects.length;
+        document.getElementById('statSnippets').textContent = data.snippets.length;
+        document.getElementById('statMessages').textContent = messages.length;
+        document.getElementById('statSubscribers').textContent = subscribers.length;
+        const unread = messages.filter(m => m.status === 'unread').length;
+        document.getElementById('unreadBadge').textContent = unread ? `(${unread})` : '';
+
+        renderArticlesList();
+        renderProjectsList();
+        renderSnippetsList();
+        renderMessagesList();
+        renderSubscribersList();
+        populateProfileForm();
+      }
+
+      /* ============ LOGOUT ============ */
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await window.PortfolioStore.logout();
+        window.location.replace('login.html');
+      });
+
+      /* ============ TABS ============ */
+      const tabBtns = document.querySelectorAll('[data-tab]');
+      const tabPanels = {
+        articles: document.getElementById('tab-articles'),
+        projects: document.getElementById('tab-projects'),
+        snippets: document.getElementById('tab-snippets'),
+        messages: document.getElementById('tab-messages'),
+        subscribers: document.getElementById('tab-subscribers'),
+        profile: document.getElementById('tab-profile')
+      };
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          Object.entries(tabPanels).forEach(([k, el]) => el.classList.toggle('hidden', k !== btn.dataset.tab));
+        });
+      });
+
+      /* ============ ARTICLES CRUD ============ */
+      const articleListEl = document.getElementById('adminArticleList');
+      const articleSearchEl = document.getElementById('adminArticleSearch');
+      const artForm = document.getElementById('articleForm');
+      const artId = document.getElementById('artId');
+      const artTitle = document.getElementById('artTitle');
+      const artTag = document.getElementById('artTag');
+      const artDate = document.getElementById('artDate');
+      const artReadTime = document.getElementById('artReadTime');
+      const artExcerpt = document.getElementById('artExcerpt');
+      const artSummary = document.getElementById('artSummary');
+      const artPoints = document.getElementById('artPoints');
+      const articleHeading = document.getElementById('articleFormHeading');
+
+      function resetArticleForm() {
+        artId.value = '';
+        artForm.reset();
+        artDate.value = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date());
+        artReadTime.value = '5 min';
+        artTag.value = 'engineering';
+        articleHeading.textContent = 'Create New Article';
+      }
+
+      function renderArticlesList() {
+        const q = (articleSearchEl.value || '').trim().toLowerCase();
+        const filtered = data.articles.filter(a => !q || a.title.toLowerCase().includes(q) || (a.tag || '').toLowerCase().includes(q));
+        articleListEl.innerHTML = filtered.map((a) => {
+          const idx = data.articles.findIndex(x => x.id === a.id);
+          return `
+            <div class="rounded-xl p-3.5 border" style="background:var(--surface-2);border-color:var(--border)">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="tag">${esc(a.tag)}</span>
+                <span class="text-[11px]" style="color:var(--text-muted)">${esc(a.date)}</span>
+              </div>
+              <p class="text-sm font-semibold truncate">${esc(a.title)}</p>
+              <div class="flex items-center gap-1.5 mt-3">
+                <button type="button" class="px-2.5 py-1 rounded-lg text-[11px] btn-ghost" data-edit-art="${esc(a.id)}">Edit</button>
+                <button type="button" class="px-2 py-1 rounded-lg text-[11px] btn-ghost" data-move-art="${idx}:-1" ${idx === 0 ? 'disabled style="opacity:0.4"' : ''}>↑</button>
+                <button type="button" class="px-2 py-1 rounded-lg text-[11px] btn-ghost" data-move-art="${idx}:1" ${idx === data.articles.length - 1 ? 'disabled style="opacity:0.4"' : ''}>↓</button>
+                <button type="button" class="ml-auto px-2.5 py-1 rounded-lg text-[11px] btn-ghost" style="color:var(--danger)" data-del-art="${esc(a.id)}">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('') || `<p class="text-xs text-center py-6" style="color:var(--text-muted)">No articles found.</p>`;
+
+        articleListEl.querySelectorAll('[data-edit-art]').forEach(btn => btn.addEventListener('click', () => {
+          const a = data.articles.find(x => x.id === btn.dataset.editArt);
+          if (!a) return;
+          artId.value = a.id;
+          artTitle.value = a.title;
+          artTag.value = a.tag;
+          artDate.value = a.date;
+          artReadTime.value = a.readTime;
+          artExcerpt.value = a.excerpt;
+          artSummary.value = a.summary;
+          artPoints.value = (a.points || []).join('\n');
+          articleHeading.textContent = 'Edit Article';
+        }));
+
+        articleListEl.querySelectorAll('[data-move-art]').forEach(btn => btn.addEventListener('click', async () => {
+          const [idxStr, dirStr] = btn.dataset.moveArt.split(':');
+          const idx = Number(idxStr), target = idx + Number(dirStr);
+          if (target < 0 || target >= data.articles.length) return;
+          const [moved] = data.articles.splice(idx, 1);
+          data.articles.splice(target, 0, moved);
+          await window.PortfolioStore.reorderArticles(data.articles.map(x => x.id));
+          window.toast('Article order saved', 'success');
+          renderArticlesList();
+        }));
+
+        articleListEl.querySelectorAll('[data-del-art]').forEach(btn => btn.addEventListener('click', async () => {
+          const id = btn.dataset.delArt;
+          const res = await window.PortfolioStore.deleteArticle(id);
+          data.articles = res.articles;
+          if (artId.value === id) resetArticleForm();
+          window.toast('Article deleted', 'success');
+          renderAll();
+        }));
+      }
+
+      artForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = artId.value.trim();
+        const points = artPoints.value.split('\n').map(s => s.trim()).filter(Boolean);
+        const payload = {
+          tag: artTag.value.trim() || 'engineering',
+          date: artDate.value.trim(),
+          readTime: artReadTime.value.trim() || '5 min',
+          title: artTitle.value.trim(),
+          excerpt: artExcerpt.value.trim(),
+          summary: artSummary.value.trim(),
+          points: points.length ? points : [artExcerpt.value.trim()]
+        };
+        const res = await window.PortfolioStore.saveArticle(id, payload, !id);
+        data.articles = res.articles;
+        resetArticleForm();
+        window.toast(id ? 'Article updated in database' : 'Article published to database', 'success');
+        renderAll();
+      });
+
+      document.getElementById('newArticleBtn').addEventListener('click', resetArticleForm);
+      document.getElementById('cancelArticleEditBtn').addEventListener('click', resetArticleForm);
+      articleSearchEl.addEventListener('input', renderArticlesList);
+
+      /* ============ PROJECTS CRUD ============ */
+      const projListEl = document.getElementById('adminProjectList');
+      const projForm = document.getElementById('projectForm');
+      const projId = document.getElementById('projId');
+      const projTitle = document.getElementById('projTitle');
+      const projLabel = document.getElementById('projLabel');
+      const projCat = document.getElementById('projCat');
+      const projColor = document.getElementById('projColor');
+      const projDesc = document.getElementById('projDesc');
+      const projTech = document.getElementById('projTech');
+      const projRepo = document.getElementById('projRepo');
+      const projLive = document.getElementById('projLive');
+      const projGithub = document.getElementById('projGithub');
+      const projFeatures = document.getElementById('projFeatures');
+      const projFeatured = document.getElementById('projFeatured');
+      const projHeading = document.getElementById('projectFormHeading');
+
+      document.querySelectorAll('[data-pick-color]').forEach(btn =>
+        btn.addEventListener('click', () => { projColor.value = btn.dataset.pickColor; })
+      );
+
+      function resetProjectForm() {
+        projId.value = '';
+        projForm.reset();
+        projColor.value = '#8b5cf6';
+        projHeading.textContent = 'Create New Project';
+      }
+
+      function renderProjectsList() {
+        projListEl.innerHTML = data.projects.map(p => `
+          <div class="rounded-xl p-3.5 border flex items-center justify-between gap-2" style="background:var(--surface-2);border-color:var(--border)">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${esc(p.colorHex)}"></span>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold truncate">${esc(p.title)}</p>
+                <span class="text-[11px] font-mono" style="color:var(--text-muted)">${esc(p.categoryLabel)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="px-2.5 py-1 rounded-lg text-[11px] btn-ghost" data-edit-proj="${esc(p.id)}">Edit</button>
+              <button type="button" class="px-2.5 py-1 rounded-lg text-[11px] btn-ghost" style="color:var(--danger)" data-del-proj="${esc(p.id)}">Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+        projListEl.querySelectorAll('[data-edit-proj]').forEach(btn => btn.addEventListener('click', () => {
+          const p = data.projects.find(x => x.id === btn.dataset.editProj);
+          if (!p) return;
+          projId.value = p.id;
+          projTitle.value = p.title;
+          projLabel.value = p.categoryLabel;
+          projCat.value = p.category;
+          projColor.value = p.colorHex || '#3b82f6';
+          projDesc.value = p.description;
+          projTech.value = (p.tech || []).join(', ');
+          projRepo.value = p.repoSlug || '';
+          projLive.value = p.liveUrl || '';
+          projGithub.value = p.githubUrl || '';
+          projFeatures.value = (p.features || []).join('\n');
+          projFeatured.checked = Boolean(p.featured);
+          projHeading.textContent = 'Edit Project';
+        }));
+
+        projListEl.querySelectorAll('[data-del-proj]').forEach(btn => btn.addEventListener('click', async () => {
+          const id = btn.dataset.delProj;
+          const res = await window.PortfolioStore.deleteProject(id);
+          data.projects = res.projects;
+          if (projId.value === id) resetProjectForm();
+          window.toast('Project deleted', 'success');
+          renderAll();
+        }));
+      }
+
+      projForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = projId.value.trim();
+        const payload = {
+          title: projTitle.value.trim(),
+          categoryLabel: projLabel.value.trim(),
+          category: projCat.value.trim() || 'web',
+          colorHex: projColor.value,
+          description: projDesc.value.trim(),
+          tech: projTech.value.split(',').map(s => s.trim()).filter(Boolean),
+          repoSlug: projRepo.value.trim(),
+          liveUrl: projLive.value.trim(),
+          githubUrl: projGithub.value.trim(),
+          features: projFeatures.value.split('\n').map(s => s.trim()).filter(Boolean),
+          featured: projFeatured.checked
+        };
+        const res = await window.PortfolioStore.saveProject(id, payload, !id);
+        data.projects = res.projects;
+        resetProjectForm();
+        window.toast(id ? 'Project updated' : 'Project added', 'success');
+        renderAll();
+      });
+
+      document.getElementById('newProjectBtn').addEventListener('click', resetProjectForm);
+      document.getElementById('cancelProjectEditBtn').addEventListener('click', resetProjectForm);
+
+      /* ============ SNIPPETS CRUD ============ */
+      const snippetListEl = document.getElementById('adminSnippetList');
+      const snipForm = document.getElementById('snippetForm');
+      const snipId = document.getElementById('snipId');
+      const snipTitle = document.getElementById('snipTitle');
+      const snipLang = document.getElementById('snipLang');
+      const snipCode = document.getElementById('snipCode');
+      const snipHeading = document.getElementById('snippetFormHeading');
+
+      function resetSnippetForm() {
+        snipId.value = '';
+        snipForm.reset();
+        snipLang.value = 'javascript';
+        snipHeading.textContent = 'Create New Snippet';
+      }
+
+      function renderSnippetsList() {
+        snippetListEl.innerHTML = data.snippets.map(s => `
+          <div class="rounded-xl p-3.5 border flex items-center justify-between gap-2" style="background:var(--surface-2);border-color:var(--border)">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold truncate">${esc(s.title)}</p>
+              <span class="tag mt-1 inline-block">${esc(s.lang)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="px-2.5 py-1 rounded-lg text-[11px] btn-ghost" data-edit-snip="${esc(s.id)}">Edit</button>
+              <button type="button" class="px-2.5 py-1 rounded-lg text-[11px] btn-ghost" style="color:var(--danger)" data-del-snip="${esc(s.id)}">Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+        snippetListEl.querySelectorAll('[data-edit-snip]').forEach(btn => btn.addEventListener('click', () => {
+          const s = data.snippets.find(x => x.id === btn.dataset.editSnip);
+          if (!s) return;
+          snipId.value = s.id;
+          snipTitle.value = s.title;
+          snipLang.value = s.lang;
+          snipCode.value = s.code;
+          snipHeading.textContent = 'Edit Snippet';
+        }));
+
+        snippetListEl.querySelectorAll('[data-del-snip]').forEach(btn => btn.addEventListener('click', async () => {
+          const id = btn.dataset.delSnip;
+          const res = await window.PortfolioStore.deleteSnippet(id);
+          data.snippets = res.snippets;
+          if (snipId.value === id) resetSnippetForm();
+          window.toast('Snippet deleted', 'success');
+          renderAll();
+        }));
+      }
+
+      snipForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = snipId.value.trim();
+        const payload = { title: snipTitle.value.trim(), lang: snipLang.value.trim(), code: snipCode.value };
+        const res = await window.PortfolioStore.saveSnippet(id, payload, !id);
+        data.snippets = res.snippets;
+        resetSnippetForm();
+        window.toast('Snippet saved', 'success');
+        renderAll();
+      });
+
+      document.getElementById('newSnippetBtn').addEventListener('click', resetSnippetForm);
+      document.getElementById('cancelSnippetEditBtn').addEventListener('click', resetSnippetForm);
+
+      /* ============ MESSAGES & SUBSCRIBERS ============ */
+      function renderMessagesList() {
+        const wrap = document.getElementById('adminMessagesList');
+        if (!messages.length) {
+          wrap.innerHTML = `<p class="text-sm py-8 text-center" style="color:var(--text-muted)">No messages yet. Contact form submissions will appear here.</p>`;
+          return;
+        }
+        wrap.innerHTML = messages.map(m => `
+          <div class="rounded-xl p-4 border" style="background:var(--surface-2);border-color:${m.status === 'unread' ? 'var(--primary)' : 'var(--border)'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="font-semibold text-sm">${esc(m.name)}</span>
+                <a href="mailto:${esc(m.email)}" class="font-mono text-xs hover:underline" style="color:var(--primary)">${esc(m.email)}</a>
+                ${m.status === 'unread' ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded" style="background:rgba(59,130,246,0.16);color:#60a5fa">UNREAD</span>' : ''}
+              </div>
+              <span class="font-mono text-[11px]" style="color:var(--text-muted)">${esc(m.created_at)}</span>
+            </div>
+            ${m.subject ? `<p class="text-xs font-semibold mb-1.5" style="color:var(--text-light)">Subject: ${esc(m.subject)}</p>` : ''}
+            <p class="text-sm leading-relaxed mb-3" style="color:var(--text-light)">${esc(m.message)}</p>
+            <div class="flex gap-2">
+              <button type="button" class="px-3 py-1 rounded-lg text-[11px] btn-ghost" data-toggle-msg="${m.id}:${m.status}">
+                Mark as ${m.status === 'unread' ? 'Read' : 'Unread'}
+              </button>
+              <button type="button" class="px-3 py-1 rounded-lg text-[11px] btn-ghost" style="color:var(--danger)" data-del-msg="${m.id}">Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+        wrap.querySelectorAll('[data-toggle-msg]').forEach(btn => btn.addEventListener('click', async () => {
+          const [id, curr] = btn.dataset.toggleMsg.split(':');
+          const next = curr === 'unread' ? 'read' : 'unread';
+          await window.PortfolioStore.setMessageStatus(id, next);
+          const item = messages.find(x => String(x.id) === id);
+          if (item) item.status = next;
+          renderAll();
+        }));
+
+        wrap.querySelectorAll('[data-del-msg]').forEach(btn => btn.addEventListener('click', async () => {
+          const id = btn.dataset.delMsg;
+          await window.PortfolioStore.deleteMessage(id);
+          messages = messages.filter(x => String(x.id) !== id);
+          window.toast('Message deleted', 'success');
+          renderAll();
+        }));
+      }
+
+      function renderSubscribersList() {
+        const wrap = document.getElementById('adminSubscribersList');
+        if (!subscribers.length) {
+          wrap.innerHTML = `<p class="text-sm py-8 text-center" style="color:var(--text-muted)">No subscribers yet.</p>`;
+          return;
+        }
+        wrap.innerHTML = subscribers.map(s => `
+          <div class="rounded-xl px-4 py-3 border flex items-center justify-between gap-3" style="background:var(--surface-2);border-color:var(--border)">
+            <div>
+              <span class="font-mono text-sm">${esc(s.email)}</span>
+              <span class="text-[11px] ml-3" style="color:var(--text-muted)">${esc(s.created_at)}</span>
+            </div>
+            <button type="button" class="px-3 py-1 rounded-lg text-[11px] btn-ghost" style="color:var(--danger)" data-del-sub="${s.id}">Remove</button>
+          </div>
+        `).join('');
+
+        wrap.querySelectorAll('[data-del-sub]').forEach(btn => btn.addEventListener('click', async () => {
+          const id = btn.dataset.delSub;
+          await window.PortfolioStore.deleteSubscriber(id);
+          subscribers = subscribers.filter(x => String(x.id) !== id);
+          window.toast('Subscriber removed', 'success');
+          renderAll();
+        }));
+      }
+
+      /* ============ PROFILE & PASSWORD ============ */
+      function populateProfileForm() {
+        const p = data.profile || {};
+        document.getElementById('profStatus').value = p.statusText || '';
+        document.getElementById('profHeadline').value = p.heroHeadline || '';
+        document.getElementById('profHeroBio').value = p.heroBio || '';
+        document.getElementById('profAboutTitle').value = p.aboutTitle || '';
+        document.getElementById('profAbout1').value = p.aboutParagraph1 || '';
+        document.getElementById('profAbout2').value = p.aboutParagraph2 || '';
+      }
+
+      document.getElementById('profileForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          statusText: document.getElementById('profStatus').value.trim(),
+          heroHeadline: document.getElementById('profHeadline').value.trim(),
+          heroBio: document.getElementById('profHeroBio').value.trim(),
+          aboutTitle: document.getElementById('profAboutTitle').value.trim(),
+          aboutParagraph1: document.getElementById('profAbout1').value.trim(),
+          aboutParagraph2: document.getElementById('profAbout2').value.trim()
+        };
+        const res = await window.PortfolioStore.saveProfile(payload);
+        data.profile = res.profile;
+        window.toast('Profile copy updated in database', 'success');
+      });
+
+      document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await window.PortfolioStore.updatePassword(
+            document.getElementById('currPass').value,
+            document.getElementById('newPass').value
+          );
+          e.target.reset();
+          window.toast('Password updated successfully', 'success');
+        } catch (err) {
+          window.toast(err.message || 'Password update failed', 'error');
+        }
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ ...data, messages, subscribers }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'portfolio-db-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        window.toast('Exported database backup', 'success');
+      });
+
+      resetArticleForm();
+      resetProjectForm();
+      resetSnippetForm();
+      await reloadAll();
+    })();
+  </script>
+</body>
+
+</html>
