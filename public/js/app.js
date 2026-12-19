@@ -214,27 +214,132 @@
   const cmdList = document.getElementById('cmdList');
   let selectedIdx = 0;
 
-  const commands = [
-    { group: 'Navigate', label: 'Go to Home', hint: 'index.html', run: () => { window.location.href = 'index.html'; } },
-    { group: 'Navigate', label: 'Browse All Projects', hint: 'projects.html', run: () => { window.location.href = 'projects.html'; } },
-    { group: 'Navigate', label: 'Open Contact Page', hint: 'contact.html', run: () => { window.location.href = 'contact.html'; } },
-    { group: 'Navigate', label: 'Admin Login', hint: 'login.html', run: () => { window.location.href = 'login.html'; } },
-    { group: 'Navigate', label: 'Open Admin CMS', hint: 'admin.html', run: () => { window.location.href = 'admin.html'; } },
-    { group: 'Navigate', label: 'Jump to Code Snippets', hint: '#snippets', run: () => { window.location.href = 'index.html#snippets'; } },
-    { group: 'Navigate', label: 'Jump to GitHub Stats', hint: '#github', run: () => { window.location.href = 'index.html#github'; } },
-    { group: 'Actions', label: 'Copy Email Address', hint: 'samarthnagpure47@gmail.com', run: () => { window.copyText('samarthnagpure47@gmail.com', 'Email copied to clipboard'); } },
-    { group: 'Actions', label: 'Switch Theme: Dark', hint: 'Obsidian Black', run: () => { setTheme('dark'); window.toast('Theme switched to Dark'); } },
-    { group: 'Actions', label: 'Switch Theme: Dim', hint: 'Midnight Navy', run: () => { setTheme('dim'); window.toast('Theme switched to Dim'); } },
-    { group: 'Actions', label: 'Switch Theme: Light', hint: 'Studio White', run: () => { setTheme('light'); window.toast('Theme switched to Light'); } },
-    { group: 'Social', label: 'Open GitHub Profile', hint: '@samarth-labs', run: () => { window.open('https://github.com/samarth-labs', '_blank', 'noopener'); } },
-    { group: 'Social', label: 'Open LinkedIn Profile', hint: 'Samarth Nagpure', run: () => { window.open('https://www.linkedin.com/in/samarth-nagpure-30943b259', '_blank', 'noopener'); } },
-    { group: 'Social', label: 'Open Instagram', hint: '@hey_sam.in', run: () => { window.open('https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==', '_blank', 'noopener'); } }
-  ];
+  function safeExternalUrl(raw) {
+    const val = String(raw || '').trim();
+    if (/^https?:\/\//i.test(val)) return val;
+    if (val && !val.includes(':') && val.includes('.')) return `https://${val}`;
+    return '';
+  }
+
+  function extractGithubUser(url, explicitUser) {
+    if (explicitUser && String(explicitUser).trim()) return String(explicitUser).trim().replace(/^@/, '');
+    const m = String(url || '').match(/github\.com\/([^/?#]+)/i);
+    return m ? m[1] : 'samarth-labs';
+  }
+
+  function extractInstaHandle(url, explicitHandle) {
+    if (explicitHandle && String(explicitHandle).trim()) {
+      const h = String(explicitHandle).trim();
+      return h.startsWith('@') ? h : `@${h}`;
+    }
+    const m = String(url || '').match(/instagram\.com\/([^/?#]+)/i);
+    return m ? `@${m[1]}` : 'Instagram';
+  }
+
+  window.SITE_LINKS = {
+    email: 'samarthnagpure47@gmail.com',
+    githubUrl: 'https://github.com/samarth-labs',
+    githubUsername: 'samarth-labs',
+    linkedinUrl: 'https://www.linkedin.com/in/samarth-nagpure-30943b259',
+    instagramUrl: 'https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==',
+    instagramHandle: '@hey_sam.in',
+    twitterUrl: '',
+    websiteUrl: '',
+    locationText: 'Yeola, Nashik'
+  };
+
+  window.applySiteProfile = function applySiteProfile(profile) {
+    const p = profile || {};
+    const email = (p.email !== undefined ? String(p.email).trim() : window.SITE_LINKS.email);
+    const githubUrl = p.githubUrl !== undefined ? safeExternalUrl(p.githubUrl) : window.SITE_LINKS.githubUrl;
+    const githubUsername = extractGithubUser(githubUrl, p.githubUsername !== undefined ? p.githubUsername : (p.githubUrl !== undefined ? '' : window.SITE_LINKS.githubUsername));
+    const linkedinUrl = p.linkedinUrl !== undefined ? safeExternalUrl(p.linkedinUrl) : window.SITE_LINKS.linkedinUrl;
+    const instagramUrl = p.instagramUrl !== undefined ? safeExternalUrl(p.instagramUrl) : window.SITE_LINKS.instagramUrl;
+    const instagramHandle = extractInstaHandle(instagramUrl, p.instagramHandle !== undefined ? p.instagramHandle : (p.instagramUrl !== undefined ? '' : window.SITE_LINKS.instagramHandle));
+    const twitterUrl = p.twitterUrl !== undefined ? safeExternalUrl(p.twitterUrl) : window.SITE_LINKS.twitterUrl;
+    const websiteUrl = p.websiteUrl !== undefined ? safeExternalUrl(p.websiteUrl) : window.SITE_LINKS.websiteUrl;
+    const locationText = (p.locationText !== undefined ? String(p.locationText).trim() : '') || window.SITE_LINKS.locationText;
+
+    window.SITE_LINKS = {
+      email,
+      githubUrl,
+      githubUsername,
+      linkedinUrl,
+      instagramUrl,
+      instagramHandle,
+      twitterUrl,
+      websiteUrl,
+      locationText
+    };
+
+    document.querySelectorAll('[data-site-text]').forEach(el => {
+      const k = el.dataset.siteText;
+      if (k === 'email') el.textContent = email;
+      else if (k === 'github-handle') el.textContent = githubUsername ? `@${githubUsername}` : '';
+      else if (k === 'github-url') el.textContent = githubUrl ? githubUrl.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '') : 'GitHub';
+      else if (k === 'instagram-handle') el.textContent = instagramHandle;
+      else if (k === 'location') el.textContent = locationText;
+      else if (k === 'website-label') el.textContent = websiteUrl ? websiteUrl.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '') : '';
+    });
+
+    const hrefMap = {
+      email: email ? `mailto:${email}` : '',
+      github: githubUrl,
+      linkedin: linkedinUrl,
+      instagram: instagramUrl,
+      twitter: twitterUrl,
+      website: websiteUrl
+    };
+
+    document.querySelectorAll('[data-site-href]').forEach(el => {
+      const url = hrefMap[el.dataset.siteHref] || '';
+      if (url) {
+        el.setAttribute('href', url);
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+      if (el.dataset.siteDotTarget) {
+        const dot = document.getElementById(el.dataset.siteDotTarget);
+        if (dot) dot.classList.toggle('hidden', !url);
+      }
+    });
+
+    return window.SITE_LINKS;
+  };
+
+  function getCommands() {
+    const L = window.SITE_LINKS;
+    const base = [
+      { group: 'Navigate', label: 'Go to Home', hint: 'index.html', run: () => { window.location.href = 'index.html'; } },
+      { group: 'Navigate', label: 'Browse All Projects', hint: 'projects.html', run: () => { window.location.href = 'projects.html'; } },
+      { group: 'Navigate', label: 'Open Contact Page', hint: 'contact.html', run: () => { window.location.href = 'contact.html'; } },
+      { group: 'Navigate', label: 'Admin Login', hint: 'login.html', run: () => { window.location.href = 'login.html'; } },
+      { group: 'Navigate', label: 'Open Admin CMS', hint: 'admin.html', run: () => { window.location.href = 'admin.html'; } },
+      { group: 'Navigate', label: 'Jump to Code Snippets', hint: '#snippets', run: () => { window.location.href = 'index.html#snippets'; } },
+      { group: 'Navigate', label: 'Jump to GitHub Stats', hint: '#github', run: () => { window.location.href = 'index.html#github'; } }
+    ];
+    if (L.email) {
+      base.push({ group: 'Actions', label: 'Copy Email Address', hint: L.email, run: () => { window.copyText(L.email, 'Email copied to clipboard'); } });
+    }
+    base.push(
+      { group: 'Actions', label: 'Switch Theme: Dark', hint: 'Obsidian Black', run: () => { setTheme('dark'); window.toast('Theme switched to Dark'); } },
+      { group: 'Actions', label: 'Switch Theme: Dim', hint: 'Midnight Navy', run: () => { setTheme('dim'); window.toast('Theme switched to Dim'); } },
+      { group: 'Actions', label: 'Switch Theme: Light', hint: 'Studio White', run: () => { setTheme('light'); window.toast('Theme switched to Light'); } }
+    );
+    if (L.githubUrl) base.push({ group: 'Social', label: 'Open GitHub Profile', hint: `@${L.githubUsername}`, run: () => { window.open(L.githubUrl, '_blank', 'noopener'); } });
+    if (L.linkedinUrl) base.push({ group: 'Social', label: 'Open LinkedIn Profile', hint: 'Samarth Nagpure', run: () => { window.open(L.linkedinUrl, '_blank', 'noopener'); } });
+    if (L.instagramUrl) base.push({ group: 'Social', label: 'Open Instagram', hint: L.instagramHandle, run: () => { window.open(L.instagramUrl, '_blank', 'noopener'); } });
+    if (L.twitterUrl) base.push({ group: 'Social', label: 'Open X / Twitter', hint: L.twitterUrl.replace(/^https?:\/\//i, ''), run: () => { window.open(L.twitterUrl, '_blank', 'noopener'); } });
+    if (L.websiteUrl) base.push({ group: 'Social', label: 'Open Website / Link', hint: L.websiteUrl.replace(/^https?:\/\//i, ''), run: () => { window.open(L.websiteUrl, '_blank', 'noopener'); } });
+    return base;
+  }
 
   function getFiltered() {
     const q = (cmdInput.value || '').trim().toLowerCase();
-    if (!q) return commands;
-    return commands.filter(c =>
+    const list = getCommands();
+    if (!q) return list;
+    return list.filter(c =>
       c.label.toLowerCase().includes(q) ||
       c.hint.toLowerCase().includes(q) ||
       c.group.toLowerCase().includes(q)
@@ -248,13 +353,14 @@
       cmdList.innerHTML = `<div class="px-3 py-6 text-center text-xs" style="color:var(--text-muted)">No matching commands found.</div>`;
       return;
     }
+    const escCmd = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     cmdList.innerHTML = items.map((item, idx) => `
       <button type="button" class="cmd-item ${idx === selectedIdx ? 'selected' : ''}" data-cmd-idx="${idx}">
         <span class="flex items-center gap-2.5">
-          <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded" style="background:var(--surface-2);color:var(--primary)">${item.group}</span>
-          <span class="font-medium">${item.label}</span>
+          <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded" style="background:var(--surface-2);color:var(--primary)">${escCmd(item.group)}</span>
+          <span class="font-medium">${escCmd(item.label)}</span>
         </span>
-        <span class="font-mono text-[11px] truncate max-w-[160px]" style="color:var(--text-muted)">${item.hint}</span>
+        <span class="font-mono text-[11px] truncate max-w-[160px]" style="color:var(--text-muted)">${escCmd(item.hint)}</span>
       </button>
     `).join('');
 

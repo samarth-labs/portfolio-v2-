@@ -199,7 +199,12 @@ async function handleApi(req, res, pathname) {
   if (req.method === 'PUT' && pathname === '/api/admin/profile') {
     const body = await readJsonBody(req);
     const stmt = db.prepare(`INSERT INTO profile_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`);
-    for (const key of ['statusText', 'heroHeadline', 'heroBio', 'aboutTitle', 'aboutParagraph1', 'aboutParagraph2']) {
+    const allowed = [
+      'statusText', 'heroHeadline', 'heroBio', 'aboutTitle', 'aboutParagraph1', 'aboutParagraph2',
+      'email', 'githubUrl', 'githubUsername', 'linkedinUrl', 'instagramUrl', 'instagramHandle',
+      'twitterUrl', 'websiteUrl', 'locationText'
+    ];
+    for (const key of allowed) {
       if (typeof body[key] === 'string') stmt.run(key, body[key]);
     }
     return sendJson(res, 200, { ok: true, profile: readPortfolioPayload().profile });

@@ -9,7 +9,16 @@ insert into public.profile_settings (key, value) values
   ('heroBio', 'I''m <strong style="color:var(--text)">Samarth Nagpure</strong>, a software developer in Yeola, Nashik. I design and ship responsive web interfaces, Java desktop systems, conversational AI apps, and hardware-connected dashboards.'),
   ('aboutTitle', 'Turning ideas into dependable software.'),
   ('aboutParagraph1', 'I''m Samarth Nagpure, a developer focused on building interfaces and systems that feel fast, predictable, and purposeful — spanning browser OS simulations, AI assistants, Java/MySQL business software, and IoT monitoring dashboards.'),
-  ('aboutParagraph2', 'Press Cmd+K (or Ctrl+K) anywhere on the site to jump between projects, switch themes, or copy contact details.')
+  ('aboutParagraph2', 'Press Cmd+K (or Ctrl+K) anywhere on the site to jump between projects, switch themes, or copy contact details.'),
+  ('email', 'samarthnagpure47@gmail.com'),
+  ('githubUrl', 'https://github.com/samarth-labs'),
+  ('githubUsername', 'samarth-labs'),
+  ('linkedinUrl', 'https://www.linkedin.com/in/samarth-nagpure-30943b259'),
+  ('instagramUrl', 'https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA=='),
+  ('instagramHandle', '@hey_sam.in'),
+  ('twitterUrl', ''),
+  ('websiteUrl', ''),
+  ('locationText', 'Yeola, Nashik')
 on conflict (key) do update set value = excluded.value;
 
 insert into public.articles (id, tag, read_time, date, title, excerpt, summary, points, sort_order) values

@@ -154,7 +154,7 @@
             <div class="flex-1 min-w-0">
               <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">Email
                 Me</p>
-              <p class="text-sm font-semibold truncate" style="color:var(--text)" id="emailText">
+              <p class="text-sm font-semibold truncate" style="color:var(--text)" id="emailText" data-site-text="email">
                 samarthnagpure47@gmail.com</p>
             </div>
             <button class="copy-chip tag" id="copyEmailBtn" aria-label="Copy email">
@@ -170,7 +170,7 @@
         </div>
 
         <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" target="_blank" rel="noopener"
+        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" data-site-href="linkedin" target="_blank" rel="noopener"
           class="contact-card card hover-card rounded-2xl p-5 sm:p-6 block reveal">
           <div class="flex items-center gap-4">
             <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
@@ -194,7 +194,7 @@
         </a>
 
         <!-- GitHub with live follower counter -->
-        <a href="https://github.com/samarth-labs" target="_blank" rel="noopener" id="ghProfileLink"
+        <a href="https://github.com/samarth-labs" data-site-href="github" target="_blank" rel="noopener" id="ghProfileLink"
           class="contact-card card hover-card rounded-2xl p-5 sm:p-6 block reveal">
           <div class="flex items-center gap-4">
             <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
@@ -207,7 +207,7 @@
             <div class="flex-1 min-w-0">
               <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">
                 Follow on GitHub</p>
-              <p class="text-sm font-semibold" style="color:var(--text)">@samarth-labs</p>
+              <p class="text-sm font-semibold" style="color:var(--text)" data-site-text="github-handle">@samarth-labs</p>
             </div>
             <span class="gh-chip" id="ghFollowers">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
@@ -221,7 +221,7 @@
         </a>
 
         <!-- Instagram -->
-        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" target="_blank" rel="noopener"
+        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" data-site-href="instagram" target="_blank" rel="noopener"
           class="contact-card card hover-card rounded-2xl p-5 sm:p-6 block reveal">
           <div class="flex items-center gap-4">
             <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
@@ -236,7 +236,7 @@
             <div class="flex-1 min-w-0">
               <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">
                 Instagram</p>
-              <p class="text-sm font-semibold" style="color:var(--text)">@hey_sam.in</p>
+              <p class="text-sm font-semibold" style="color:var(--text)" data-site-text="instagram-handle">@hey_sam.in</p>
             </div>
             <svg class="w-4 h-4 shrink-0" style="color:var(--text-light)" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
@@ -244,6 +244,48 @@
             </svg>
           </div>
           <div class="accent-line" style="background:var(--accent)"></div>
+        </a>
+
+        <!-- X / Twitter (shown when configured in Admin) -->
+        <a href="#" data-site-href="twitter" target="_blank" rel="noopener"
+          class="hidden contact-card card hover-card rounded-2xl p-5 sm:p-6 block reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+              style="background:var(--surface-2);color:var(--text)">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">X / Twitter</p>
+              <p class="text-sm font-semibold" style="color:var(--text)">Follow updates</p>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color:var(--text-light)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+          <div class="accent-line" style="background:var(--primary)"></div>
+        </a>
+
+        <!-- Website / Resume (shown when configured in Admin) -->
+        <a href="#" data-site-href="website" target="_blank" rel="noopener"
+          class="hidden contact-card card hover-card rounded-2xl p-5 sm:p-6 block reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+              style="background:color-mix(in srgb, #10b981 12%, var(--surface));color:#10b981">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">Website / Link</p>
+              <p class="text-sm font-semibold truncate" style="color:var(--text)" data-site-text="website-label">External Link</p>
+            </div>
+            <svg class="w-4 h-4 shrink-0" style="color:var(--text-light)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+          <div class="accent-line" style="background:#10b981"></div>
         </a>
 
         <!-- Location -->
@@ -261,7 +303,7 @@
             <div>
               <p class="text-[11px] font-semibold uppercase tracking-wider mb-0.5" style="color:var(--text-light)">
                 Location &amp; Time</p>
-              <p class="text-sm font-semibold" style="color:var(--text)">Yeola, Nashik · <span class="font-mono text-xs"
+              <p class="text-sm font-semibold" style="color:var(--text)"><span data-site-text="location">Yeola, Nashik</span> · <span class="font-mono text-xs"
                   data-ist-clock style="color:var(--primary)">--:-- IST</span></p>
             </div>
           </div>
@@ -481,13 +523,17 @@
       <div class="flex flex-wrap items-center justify-center gap-5">
         <a href="index.html" class="text-sm hover:underline" style="color:var(--text-light)">Home</a>
         <a href="projects.html" class="text-sm hover:underline" style="color:var(--text-light)">Projects</a>
-        <a href="https://github.com/samarth-labs" target="_blank" rel="noopener" class="text-sm hover:underline"
+        <a href="https://github.com/samarth-labs" data-site-href="github" target="_blank" rel="noopener" class="text-sm hover:underline"
           style="color:var(--text-light)">GitHub</a>
-        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" target="_blank" rel="noopener"
+        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" data-site-href="linkedin" target="_blank" rel="noopener"
           class="text-sm hover:underline" style="color:var(--text-light)">LinkedIn</a>
-        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" target="_blank" rel="noopener"
+        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" data-site-href="instagram" target="_blank" rel="noopener"
           class="text-sm hover:underline" style="color:var(--text-light)">Instagram</a>
-        <a href="mailto:samarthnagpure47@gmail.com" class="text-sm hover:underline"
+        <a href="#" data-site-href="twitter" target="_blank" rel="noopener"
+          class="hidden text-sm hover:underline" style="color:var(--text-light)">X / Twitter</a>
+        <a href="#" data-site-href="website" target="_blank" rel="noopener"
+          class="hidden text-sm hover:underline" style="color:var(--text-light)">Website</a>
+        <a href="mailto:samarthnagpure47@gmail.com" data-site-href="email" class="text-sm hover:underline"
           style="color:var(--text-light)">Email</a>
         <a href="admin.html" class="text-sm hover:underline" style="color:var(--primary)">Admin</a>
       </div>
@@ -511,11 +557,11 @@
   <script>
     /* ============ COPY-FLASH EMAIL BUTTON ============ */
     const copyEmailBtn = document.getElementById('copyEmailBtn');
-    const emailText = document.getElementById('emailText').textContent.trim();
 
     copyEmailBtn.addEventListener('click', async (e) => {
       e.preventDefault();
       e.stopPropagation();
+      const emailText = document.getElementById('emailText').textContent.trim();
       try {
         await navigator.clipboard.writeText(emailText);
       } catch {
@@ -538,14 +584,17 @@
       window.toast('Email copied to clipboard', 'success');
     });
 
-    /* ============ LIVE GITHUB FOLLOWERS ============ */
-    const GH_USER = 'samarth-labs';
+    /* ============ LIVE GITHUB FOLLOWERS & LINKS ============ */
+    let activeGhUser = '';
     const ghProfileLink = document.getElementById('ghProfileLink');
-    ghProfileLink.href = `https://github.com/${GH_USER}`;
 
-    async function loadGitHubFollowers() {
+    async function loadGitHubFollowers(ghUser) {
+      const targetUser = (ghUser || 'samarth-labs').trim();
+      if (!targetUser || targetUser === activeGhUser) return;
+      activeGhUser = targetUser;
+      ghProfileLink.href = `https://github.com/${targetUser}`;
       try {
-        const res = await fetch(`https://api.github.com/users/${GH_USER}`);
+        const res = await fetch(`https://api.github.com/users/${encodeURIComponent(targetUser)}`);
         if (!res.ok) throw new Error('fetch failed');
         const data = await res.json();
         const followers = data.followers || 0;
@@ -555,7 +604,20 @@
         document.getElementById('ghFollowersCount').textContent = '—';
       }
     }
-    loadGitHubFollowers();
+
+    const defaultProfile = window.PortfolioStore.getData().profile;
+    if (defaultProfile && typeof window.applySiteProfile === 'function') {
+      const links = window.applySiteProfile(defaultProfile);
+      loadGitHubFollowers(links.githubUsername);
+    } else {
+      loadGitHubFollowers('samarth-labs');
+    }
+    window.PortfolioStore.loadLive().then(res => {
+      if (res && res.data && res.data.profile && typeof window.applySiteProfile === 'function') {
+        const links = window.applySiteProfile(res.data.profile);
+        loadGitHubFollowers(links.githubUsername);
+      }
+    });
 
     /* ============ INQUIRY TOPIC PILLS ============ */
     const topicPills = document.querySelectorAll('.topic-pill');

@@ -161,7 +161,7 @@
       <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="snippets">Snippets</button>
       <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="messages">Messages <span id="unreadBadge" class="ml-1 font-mono"></span></button>
       <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="subscribers">Subscribers</button>
-      <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="profile">Profile &amp; Password</button>
+      <button type="button" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold" data-tab="profile">Profile &amp; Links</button>
     </div>
 
     <!-- ============ TAB: ARTICLES ============ -->
@@ -364,53 +364,112 @@
       <div id="adminSubscribersList" class="space-y-2.5"></div>
     </section>
 
-    <!-- ============ TAB: PROFILE & PASSWORD ============ -->
+    <!-- ============ TAB: PROFILE, LINKS & PASSWORD ============ -->
     <section id="tab-profile" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-7 card rounded-2xl p-6 sm:p-8">
-        <h2 class="font-display font-bold text-xl mb-5">Hero &amp; About Copy</h2>
-        <form id="profileForm" class="space-y-4">
-          <div>
-            <label for="profStatus" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Status Badge</label>
-            <input id="profStatus" type="text" required class="form-input" />
+      <div class="lg:col-span-6 card rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display font-bold text-xl mb-1">Social &amp; Contact Links</h2>
+        <p class="text-xs mb-5" style="color:var(--text-light)">Updates Gmail, GitHub, LinkedIn, Instagram, and optional links across the entire site.</p>
+        <form id="linksForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="linkEmail" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Email (Gmail) *</label>
+              <input id="linkEmail" type="email" required placeholder="you@gmail.com" class="form-input" />
+            </div>
+            <div>
+              <label for="linkLocation" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Location</label>
+              <input id="linkLocation" type="text" placeholder="Yeola, Nashik" class="form-input" />
+            </div>
           </div>
-          <div>
-            <label for="profHeadline" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Hero Headline</label>
-            <input id="profHeadline" type="text" required class="form-input font-mono text-xs" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="linkGithubUrl" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">GitHub URL</label>
+              <input id="linkGithubUrl" type="url" placeholder="https://github.com/username" class="form-input" />
+            </div>
+            <div>
+              <label for="linkGithubUser" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">GitHub Username (Stats)</label>
+              <input id="linkGithubUser" type="text" placeholder="samarth-labs" class="form-input font-mono text-xs" />
+            </div>
           </div>
+
           <div>
-            <label for="profHeroBio" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Hero Intro</label>
-            <textarea id="profHeroBio" rows="3" required class="form-input resize-y"></textarea>
+            <label for="linkLinkedinUrl" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">LinkedIn URL</label>
+            <input id="linkLinkedinUrl" type="url" placeholder="https://www.linkedin.com/in/..." class="form-input" />
           </div>
-          <div>
-            <label for="profAboutTitle" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">About Heading</label>
-            <input id="profAboutTitle" type="text" required class="form-input" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="linkInstagramUrl" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Instagram URL</label>
+              <input id="linkInstagramUrl" type="url" placeholder="https://www.instagram.com/..." class="form-input" />
+            </div>
+            <div>
+              <label for="linkInstagramHandle" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Instagram Handle</label>
+              <input id="linkInstagramHandle" type="text" placeholder="@hey_sam.in" class="form-input font-mono text-xs" />
+            </div>
           </div>
-          <div>
-            <label for="profAbout1" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">About Paragraph 1</label>
-            <textarea id="profAbout1" rows="3" required class="form-input resize-y"></textarea>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="linkTwitterUrl" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">X / Twitter URL (optional)</label>
+              <input id="linkTwitterUrl" type="url" placeholder="https://x.com/..." class="form-input" />
+            </div>
+            <div>
+              <label for="linkWebsiteUrl" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Website / Resume (optional)</label>
+              <input id="linkWebsiteUrl" type="url" placeholder="https://..." class="form-input" />
+            </div>
           </div>
-          <div>
-            <label for="profAbout2" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">About Paragraph 2</label>
-            <textarea id="profAbout2" rows="2" required class="form-input resize-y"></textarea>
-          </div>
-          <button type="submit" class="px-6 py-2.5 rounded-xl text-sm btn-primary">Save Profile Copy</button>
+
+          <button type="submit" class="px-6 py-2.5 rounded-xl text-sm btn-primary">Save Social &amp; Contact Links</button>
         </form>
       </div>
 
-      <div class="lg:col-span-5 card rounded-2xl p-6 sm:p-8">
-        <h2 class="font-display font-bold text-xl mb-2">Change Admin Password</h2>
-        <p class="text-xs mb-5" style="color:var(--text-light)">Updates your salted scrypt password hash in SQLite.</p>
-        <form id="passwordForm" class="space-y-4">
-          <div>
-            <label for="currPass" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Current Password</label>
-            <input id="currPass" type="password" required class="form-input" />
-          </div>
-          <div>
-            <label for="newPass" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">New Password (min 6 chars)</label>
-            <input id="newPass" type="password" required minlength="6" class="form-input" />
-          </div>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm btn-invert">Update Password</button>
-        </form>
+      <div class="lg:col-span-6 space-y-6">
+        <div class="card rounded-2xl p-6 sm:p-8">
+          <h2 class="font-display font-bold text-xl mb-5">Hero &amp; About Copy</h2>
+          <form id="profileForm" class="space-y-4">
+            <div>
+              <label for="profStatus" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Status Badge</label>
+              <input id="profStatus" type="text" required class="form-input" />
+            </div>
+            <div>
+              <label for="profHeadline" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Hero Headline</label>
+              <input id="profHeadline" type="text" required class="form-input font-mono text-xs" />
+            </div>
+            <div>
+              <label for="profHeroBio" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Hero Intro</label>
+              <textarea id="profHeroBio" rows="3" required class="form-input resize-y"></textarea>
+            </div>
+            <div>
+              <label for="profAboutTitle" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">About Heading</label>
+              <input id="profAboutTitle" type="text" required class="form-input" />
+            </div>
+            <div>
+              <label for="profAbout1" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">About Paragraph 1</label>
+              <textarea id="profAbout1" rows="3" required class="form-input resize-y"></textarea>
+            </div>
+            <div>
+              <label for="profAbout2" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">About Paragraph 2</label>
+              <textarea id="profAbout2" rows="2" required class="form-input resize-y"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl text-sm btn-primary">Save Profile Copy</button>
+          </form>
+        </div>
+
+        <div class="card rounded-2xl p-6 sm:p-8">
+          <h2 class="font-display font-bold text-xl mb-2">Change Admin Password</h2>
+          <p class="text-xs mb-5" style="color:var(--text-light)">Updates your active admin account password.</p>
+          <form id="passwordForm" class="space-y-4">
+            <div>
+              <label for="currPass" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">Current Password</label>
+              <input id="currPass" type="password" required class="form-input" />
+            </div>
+            <div>
+              <label for="newPass" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-light)">New Password (min 6 chars)</label>
+              <input id="newPass" type="password" required minlength="6" class="form-input" />
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-sm btn-invert">Update Password</button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -852,7 +911,7 @@
         }));
       }
 
-      /* ============ PROFILE & PASSWORD ============ */
+      /* ============ PROFILE, LINKS & PASSWORD ============ */
       function populateProfileForm() {
         const p = data.profile || {};
         document.getElementById('profStatus').value = p.statusText || '';
@@ -861,7 +920,58 @@
         document.getElementById('profAboutTitle').value = p.aboutTitle || '';
         document.getElementById('profAbout1').value = p.aboutParagraph1 || '';
         document.getElementById('profAbout2').value = p.aboutParagraph2 || '';
+
+        document.getElementById('linkEmail').value = p.email || '';
+        document.getElementById('linkLocation').value = p.locationText || '';
+        document.getElementById('linkGithubUrl').value = p.githubUrl || '';
+        document.getElementById('linkGithubUser').value = p.githubUsername || '';
+        document.getElementById('linkLinkedinUrl').value = p.linkedinUrl || '';
+        document.getElementById('linkInstagramUrl').value = p.instagramUrl || '';
+        document.getElementById('linkInstagramHandle').value = p.instagramHandle || '';
+        document.getElementById('linkTwitterUrl').value = p.twitterUrl || '';
+        document.getElementById('linkWebsiteUrl').value = p.websiteUrl || '';
       }
+
+      document.getElementById('linkGithubUrl').addEventListener('blur', (e) => {
+        const m = String(e.target.value || '').match(/github\.com\/([^/?#]+)/i);
+        const userEl = document.getElementById('linkGithubUser');
+        if (m && !userEl.value.trim()) userEl.value = m[1];
+      });
+
+      document.getElementById('linksForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const ghUrl = document.getElementById('linkGithubUrl').value.trim();
+        let ghUser = document.getElementById('linkGithubUser').value.trim().replace(/^@/, '');
+        if (!ghUser && ghUrl) {
+          const m = ghUrl.match(/github\.com\/([^/?#]+)/i);
+          if (m) ghUser = m[1];
+        }
+        const instaUrl = document.getElementById('linkInstagramUrl').value.trim();
+        let instaHandle = document.getElementById('linkInstagramHandle').value.trim();
+        if (!instaHandle && instaUrl) {
+          const m = instaUrl.match(/instagram\.com\/([^/?#]+)/i);
+          if (m) instaHandle = `@${m[1]}`;
+        }
+        const payload = {
+          email: document.getElementById('linkEmail').value.trim(),
+          locationText: document.getElementById('linkLocation').value.trim(),
+          githubUrl: ghUrl,
+          githubUsername: ghUser,
+          linkedinUrl: document.getElementById('linkLinkedinUrl').value.trim(),
+          instagramUrl: instaUrl,
+          instagramHandle: instaHandle,
+          twitterUrl: document.getElementById('linkTwitterUrl').value.trim(),
+          websiteUrl: document.getElementById('linkWebsiteUrl').value.trim()
+        };
+        try {
+          const res = await window.PortfolioStore.saveProfile(payload);
+          data.profile = res.profile;
+          populateProfileForm();
+          window.toast('Social & contact links updated', 'success');
+        } catch (err) {
+          window.toast(err.message || 'Failed to update links', 'error');
+        }
+      });
 
       document.getElementById('profileForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -873,9 +983,13 @@
           aboutParagraph1: document.getElementById('profAbout1').value.trim(),
           aboutParagraph2: document.getElementById('profAbout2').value.trim()
         };
-        const res = await window.PortfolioStore.saveProfile(payload);
-        data.profile = res.profile;
-        window.toast('Profile copy updated in database', 'success');
+        try {
+          const res = await window.PortfolioStore.saveProfile(payload);
+          data.profile = res.profile;
+          window.toast('Profile copy updated in database', 'success');
+        } catch (err) {
+          window.toast(err.message || 'Failed to update profile copy', 'error');
+        }
       });
 
       document.getElementById('passwordForm').addEventListener('submit', async (e) => {

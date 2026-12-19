@@ -153,15 +153,17 @@
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-5 text-xs font-mono" style="color:var(--text-muted)">
-            <a href="https://github.com/samarth-labs" target="_blank" rel="noopener" class="hover:underline"
+          <div class="flex flex-wrap items-center gap-4 text-xs font-mono" style="color:var(--text-muted)">
+            <a href="https://github.com/samarth-labs" data-site-href="github" data-site-text="github-url" target="_blank" rel="noopener" class="hover:underline"
               style="color:var(--text-light)">github.com/samarth-labs</a>
-            <span>·</span>
-            <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" target="_blank" rel="noopener"
+            <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" data-site-href="linkedin" target="_blank" rel="noopener"
               class="hover:underline" style="color:var(--text-light)">LinkedIn</a>
-            <span>·</span>
-            <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" target="_blank" rel="noopener"
+            <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" data-site-href="instagram" data-site-text="instagram-handle" target="_blank" rel="noopener"
               class="hover:underline" style="color:var(--text-light)">@hey_sam.in</a>
+            <a href="#" data-site-href="twitter" target="_blank" rel="noopener"
+              class="hidden hover:underline" style="color:var(--text-light)">X / Twitter</a>
+            <a href="#" data-site-href="website" target="_blank" rel="noopener"
+              class="hidden hover:underline" style="color:var(--text-light)">Website</a>
           </div>
         </div>
 
@@ -181,7 +183,7 @@
 
             <div class="terminal-body" id="termBody">
               <div><span style="color:#ffffff">$</span> <span style="color:#a1a1aa">~</span> whoami</div>
-              <div class="mb-2" style="color:#d4d4d8">Samarth Nagpure — Software Developer (Yeola, Nashik)</div>
+              <div class="mb-2" style="color:#d4d4d8">Samarth Nagpure — Software Developer (<span data-site-text="location">Yeola, Nashik</span>)</div>
 
               <div><span style="color:#ffffff">$</span> <span style="color:#a1a1aa">~</span> stack --core</div>
               <div class="mb-2" style="color:#a1a1aa">JavaScript · Java · Python · MySQL · SQLite · ESP8266 · HTML/CSS</div>
@@ -415,16 +417,16 @@
             <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--primary)">Open Source</span>
             <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2 tracking-tight">Live GitHub Telemetry</h2>
             <p class="mt-2 text-sm" style="color:var(--text-light)">
-              Fetched dynamically from <span class="font-mono">@samarth-labs</span> repositories on page load.
+              Fetched dynamically from <span class="font-mono" data-site-text="github-handle">@samarth-labs</span> repositories on page load.
             </p>
           </div>
-          <a id="ghProfile" href="https://github.com/samarth-labs" target="_blank" rel="noopener"
+          <a id="ghProfile" data-site-href="github" href="https://github.com/samarth-labs" target="_blank" rel="noopener"
             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm btn-ghost self-start md:self-auto">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
             </svg>
-            @samarth-labs
+            <span data-site-text="github-handle">@samarth-labs</span>
           </a>
         </div>
 
@@ -542,16 +544,16 @@
                 </div>
                 <div class="flex justify-between gap-4">
                   <dt style="color:var(--text-light)">Base</dt>
-                  <dd class="font-medium">Yeola, Nashik</dd>
+                  <dd class="font-medium" data-site-text="location">Yeola, Nashik</dd>
                 </div>
                 <div class="flex justify-between gap-4">
                   <dt style="color:var(--text-light)">GitHub</dt>
-                  <dd class="font-mono text-xs"><a href="https://github.com/samarth-labs" target="_blank" rel="noopener"
+                  <dd class="font-mono text-xs"><a href="https://github.com/samarth-labs" data-site-href="github" data-site-text="github-handle" target="_blank" rel="noopener"
                       style="color:var(--primary)">@samarth-labs</a></dd>
                 </div>
                 <div class="flex justify-between gap-4">
                   <dt style="color:var(--text-light)">Email</dt>
-                  <dd class="font-mono text-xs truncate"><a href="mailto:samarthnagpure47@gmail.com"
+                  <dd class="font-mono text-xs truncate"><a href="mailto:samarthnagpure47@gmail.com" data-site-href="email" data-site-text="email"
                       style="color:var(--text)">samarthnagpure47@gmail.com</a></dd>
                 </div>
               </dl>
@@ -604,18 +606,22 @@
   <footer class="border-t" style="border-color:var(--border)">
     <div class="max-w-6xl mx-auto px-5 sm:px-6 py-10 flex flex-col sm:flex-row justify-between items-center gap-4">
       <p class="text-sm" style="color:var(--text-light)">
-        © <span id="year"></span> Samarth Nagpure · Yeola, Nashik
+        © <span id="year"></span> Samarth Nagpure · <span data-site-text="location">Yeola, Nashik</span>
       </p>
       <div class="flex flex-wrap items-center justify-center gap-5">
         <a href="projects.html" class="text-sm hover:underline" style="color:var(--text-light)">Projects</a>
         <a href="contact.html" class="text-sm hover:underline" style="color:var(--text-light)">Contact</a>
-        <a href="https://github.com/samarth-labs" target="_blank" rel="noopener" class="text-sm hover:underline"
+        <a href="https://github.com/samarth-labs" data-site-href="github" target="_blank" rel="noopener" class="text-sm hover:underline"
           style="color:var(--text-light)">GitHub</a>
-        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" target="_blank" rel="noopener"
+        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" data-site-href="linkedin" target="_blank" rel="noopener"
           class="text-sm hover:underline" style="color:var(--text-light)">LinkedIn</a>
-        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" target="_blank" rel="noopener"
+        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" data-site-href="instagram" target="_blank" rel="noopener"
           class="text-sm hover:underline" style="color:var(--text-light)">Instagram</a>
-        <a href="mailto:samarthnagpure47@gmail.com" class="text-sm hover:underline"
+        <a href="#" data-site-href="twitter" target="_blank" rel="noopener"
+          class="hidden text-sm hover:underline" style="color:var(--text-light)">X / Twitter</a>
+        <a href="#" data-site-href="website" target="_blank" rel="noopener"
+          class="hidden text-sm hover:underline" style="color:var(--text-light)">Website</a>
+        <a href="mailto:samarthnagpure47@gmail.com" data-site-href="email" class="text-sm hover:underline"
           style="color:var(--text-light)">Email</a>
         <a href="admin.html" class="text-sm hover:underline" style="color:var(--primary)">Admin</a>
       </div>
@@ -646,7 +652,8 @@
   <script>
     /* ============ HERO COPY EMAIL ============ */
     document.getElementById('heroCopyEmail').addEventListener('click', () => {
-      window.copyText('samarthnagpure47@gmail.com', 'Email copied: samarthnagpure47@gmail.com');
+      const email = (window.SITE_LINKS && window.SITE_LINKS.email) || 'samarthnagpure47@gmail.com';
+      window.copyText(email, `Email copied: ${email}`);
     });
 
     /* ============ INTERACTIVE IOT TOGGLE ============ */
@@ -665,14 +672,18 @@
     const termForm = document.getElementById('termForm');
     const termInput = document.getElementById('termInput');
 
-    const termResponses = {
-      help: 'Commands: whoami, projects, skills, github, contact, theme dark|dim|light, clear',
-      whoami: 'Samarth Nagpure — Software Developer based in Yeola, Nashik (IST).',
-      projects: '1) NEXSERA Chat Bot (AI)  2) NXr Vault OS (Web OS)  3) Smart Waste IoT  4) Billing Software (Java/MySQL)  5) Smart Home Hub  6) Cloud Storage UI',
-      skills: 'Languages: JavaScript, Java, Python, SQL | Web: HTML5, CSS3, Tailwind | Data: MySQL, SQLite, JDBC | IoT: ESP8266',
-      github: 'https://github.com/samarth-labs — live stats displayed in the GitHub Telemetry section below.',
-      contact: 'Email: samarthnagpure47@gmail.com | LinkedIn & Instagram linked in footer.'
-    };
+    function getTermResponse(lower) {
+      const L = window.SITE_LINKS || {};
+      const map = {
+        help: 'Commands: whoami, projects, skills, github, contact, theme dark|dim|light, clear',
+        whoami: `Samarth Nagpure — Software Developer based in ${L.locationText || 'Yeola, Nashik'} (IST).`,
+        projects: '1) NEXSERA Chat Bot (AI)  2) NXr Vault OS (Web OS)  3) Smart Waste IoT  4) Billing Software (Java/MySQL)  5) Smart Home Hub  6) Cloud Storage UI',
+        skills: 'Languages: JavaScript, Java, Python, SQL | Web: HTML5, CSS3, Tailwind | Data: MySQL, SQLite, JDBC | IoT: ESP8266',
+        github: `${L.githubUrl || 'https://github.com/samarth-labs'} — live stats displayed in the GitHub Telemetry section below.`,
+        contact: `Email: ${L.email || 'samarthnagpure47@gmail.com'} | Social links updated via Admin CMS.`
+      };
+      return map[lower];
+    }
 
     function runTermCmd(raw) {
       const cmd = raw.trim();
@@ -700,10 +711,9 @@
         } else {
           outLine.textContent = 'Valid themes: dark, dim, light.';
         }
-      } else if (termResponses[lower]) {
-        outLine.textContent = termResponses[lower];
       } else {
-        outLine.textContent = `command not found: ${cmd}. Try "help".`;
+        const resp = getTermResponse(lower);
+        outLine.textContent = resp || `command not found: ${cmd}. Try "help".`;
       }
 
       termBody.appendChild(outLine);
@@ -739,9 +749,8 @@
     });
 
     /* ============ LIVE GITHUB TELEMETRY + LANGUAGE BAR ============ */
-    const GH_USER = 'samarth-labs';
+    let activeGhUser = '';
     const ghProfile = document.getElementById('ghProfile');
-    ghProfile.href = `https://github.com/${GH_USER}`;
     const counters = document.querySelectorAll('#ghStats [data-counter]');
 
     const langColors = {
@@ -753,13 +762,17 @@
       TypeScript: '#3b82f6'
     };
 
-    async function loadGitHub() {
+    async function loadGitHub(ghUser) {
+      const targetUser = (ghUser || 'samarth-labs').trim();
+      if (!targetUser || targetUser === activeGhUser) return;
+      activeGhUser = targetUser;
+      ghProfile.href = `https://github.com/${targetUser}`;
       try {
-        const userRes = await fetch(`https://api.github.com/users/${GH_USER}`);
+        const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(targetUser)}`);
         if (!userRes.ok) throw new Error('user fetch failed');
         const user = await userRes.json();
 
-        const reposRes = await fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100`);
+        const reposRes = await fetch(`https://api.github.com/users/${encodeURIComponent(targetUser)}/repos?per_page=100`);
         if (!reposRes.ok) throw new Error('repos fetch failed');
         const repos = await reposRes.json();
 
@@ -877,6 +890,12 @@
       if (p.aboutTitle) document.getElementById('aboutTitle').textContent = p.aboutTitle;
       if (p.aboutParagraph1) document.getElementById('aboutP1').textContent = p.aboutParagraph1;
       if (p.aboutParagraph2) document.getElementById('aboutP2').textContent = p.aboutParagraph2;
+      if (typeof window.applySiteProfile === 'function') {
+        const links = window.applySiteProfile(p);
+        loadGitHub(links.githubUsername);
+      } else {
+        loadGitHub('samarth-labs');
+      }
 
       const snippetsGrid = document.getElementById('snippetsGrid');
       snippetsGrid.innerHTML = (cmsData.snippets || []).map(s => `

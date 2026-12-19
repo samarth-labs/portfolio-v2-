@@ -125,7 +125,16 @@ function seedIfEmpty() {
       aboutParagraph1:
         "I'm Samarth Nagpure, a developer focused on building interfaces and systems that feel fast, predictable, and purposeful — spanning browser OS simulations, AI assistants, Java/MySQL business software, and IoT monitoring dashboards.",
       aboutParagraph2:
-        'Press Cmd+K (or Ctrl+K) anywhere on the site to jump between projects, switch themes, or copy contact details.'
+        'Press Cmd+K (or Ctrl+K) anywhere on the site to jump between projects, switch themes, or copy contact details.',
+      email: 'samarthnagpure47@gmail.com',
+      githubUrl: 'https://github.com/samarth-labs',
+      githubUsername: 'samarth-labs',
+      linkedinUrl: 'https://www.linkedin.com/in/samarth-nagpure-30943b259',
+      instagramUrl: 'https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==',
+      instagramHandle: '@hey_sam.in',
+      twitterUrl: '',
+      websiteUrl: '',
+      locationText: 'Yeola, Nashik'
     };
     const stmt = db.prepare('INSERT INTO profile_settings (key, value) VALUES (?, ?)');
     for (const [k, v] of Object.entries(defaults)) stmt.run(k, v);

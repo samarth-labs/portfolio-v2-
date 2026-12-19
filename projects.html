@@ -193,7 +193,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <a href="mailto:samarthnagpure47@gmail.com"
+          <a href="mailto:samarthnagpure47@gmail.com" data-site-href="email"
             class="px-7 py-3.5 rounded-xl text-sm btn-ghost inline-flex items-center justify-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"
@@ -216,13 +216,17 @@
       <div class="flex flex-wrap items-center justify-center gap-5">
         <a href="index.html" class="text-sm hover:underline" style="color:var(--text-light)">Home</a>
         <a href="contact.html" class="text-sm hover:underline" style="color:var(--text-light)">Contact</a>
-        <a href="https://github.com/samarth-labs" target="_blank" rel="noopener" class="text-sm hover:underline"
+        <a href="https://github.com/samarth-labs" data-site-href="github" target="_blank" rel="noopener" class="text-sm hover:underline"
           style="color:var(--text-light)">GitHub</a>
-        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" target="_blank" rel="noopener"
+        <a href="https://www.linkedin.com/in/samarth-nagpure-30943b259" data-site-href="linkedin" target="_blank" rel="noopener"
           class="text-sm hover:underline" style="color:var(--text-light)">LinkedIn</a>
-        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" target="_blank" rel="noopener"
+        <a href="https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==" data-site-href="instagram" target="_blank" rel="noopener"
           class="text-sm hover:underline" style="color:var(--text-light)">Instagram</a>
-        <a href="mailto:samarthnagpure47@gmail.com" class="text-sm hover:underline"
+        <a href="#" data-site-href="twitter" target="_blank" rel="noopener"
+          class="hidden text-sm hover:underline" style="color:var(--text-light)">X / Twitter</a>
+        <a href="#" data-site-href="website" target="_blank" rel="noopener"
+          class="hidden text-sm hover:underline" style="color:var(--text-light)">Website</a>
+        <a href="mailto:samarthnagpure47@gmail.com" data-site-href="email" class="text-sm hover:underline"
           style="color:var(--text-light)">Email</a>
         <a href="admin.html" class="text-sm hover:underline" style="color:var(--primary)">Admin</a>
       </div>
@@ -520,9 +524,14 @@
       if (e.key === 'Escape' && detailOverlay.classList.contains('show')) closeDetail();
     });
 
-    renderProjects(window.PortfolioStore.getData().projects);
+    const defaults = window.PortfolioStore.getData();
+    if (defaults.profile && typeof window.applySiteProfile === 'function') window.applySiteProfile(defaults.profile);
+    renderProjects(defaults.projects);
     window.PortfolioStore.loadLive().then(res => {
-      if (res && res.data && Array.isArray(res.data.projects)) renderProjects(res.data.projects);
+      if (res && res.data) {
+        if (res.data.profile && typeof window.applySiteProfile === 'function') window.applySiteProfile(res.data.profile);
+        if (Array.isArray(res.data.projects)) renderProjects(res.data.projects);
+      }
     });
   </script>
 </body>

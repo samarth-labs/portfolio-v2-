@@ -16,7 +16,16 @@ window.PORTFOLIO_DEFAULTS = {
     aboutParagraph1:
       "I'm Samarth Nagpure, a developer focused on building interfaces and systems that feel fast, predictable, and purposeful — spanning browser OS simulations, AI assistants, Java/MySQL business software, and IoT monitoring dashboards.",
     aboutParagraph2:
-      'Press Cmd+K (or Ctrl+K) anywhere on the site to jump between projects, switch themes, or copy contact details.'
+      'Press Cmd+K (or Ctrl+K) anywhere on the site to jump between projects, switch themes, or copy contact details.',
+    email: 'samarthnagpure47@gmail.com',
+    githubUrl: 'https://github.com/samarth-labs',
+    githubUsername: 'samarth-labs',
+    linkedinUrl: 'https://www.linkedin.com/in/samarth-nagpure-30943b259',
+    instagramUrl: 'https://www.instagram.com/hey_sam.in?dlrf=MTBqNmc2ZzUzNTl5ZA==',
+    instagramHandle: '@hey_sam.in',
+    twitterUrl: '',
+    websiteUrl: '',
+    locationText: 'Yeola, Nashik'
   },
   projects: [
     {
@@ -407,12 +416,13 @@ window.PORTFOLIO_DEFAULTS = {
   async function saveProfile(profile) {
     const mode = await getBackendMode();
     if (mode === 'supabase') {
-      const rows = Object.entries(profile).map(([key, value]) => ({ key, value: String(value) }));
+      const rows = Object.entries(profile).map(([key, value]) => ({ key, value: String(value ?? '') }));
       await window.SupabaseClient.rest('POST', 'profile_settings?on_conflict=key', rows, {
         auth: true,
         prefer: 'resolution=merge-duplicates,return=minimal'
       });
-      return { ok: true, profile };
+      const live = await window.SupabaseClient.getPortfolio();
+      return { ok: true, profile: live.profile };
     }
     return api('PUT', '/api/admin/profile', profile);
   }
